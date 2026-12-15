@@ -8,7 +8,8 @@ import { isRTL as langIsRTL } from './translate';
  */
 export function directionFor(lang: Language) {
   const rtl = langIsRTL(lang);
-  const flip = rtl !== I18nManager.isRTL;
+  // Jämför med true: på vissa plattformar är isRTL odefinierad.
+  const flip = rtl !== (I18nManager.isRTL === true);
   return {
     isRTL: rtl,
     row: (flip ? 'row-reverse' : 'row') as 'row' | 'row-reverse',

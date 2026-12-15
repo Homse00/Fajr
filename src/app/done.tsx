@@ -26,7 +26,11 @@ export default function DoneScreen() {
         <T variant="body" align="center" color={colors.dawn} style={styles.dua}>
           {t('done.dua')}
         </T>
-        <T variant="small" align="center" style={styles.translation}>
+        <T
+          variant="small"
+          align="center"
+          style={[styles.translation, { writingDirection: other === 'ar' ? 'rtl' : 'ltr' }]}
+        >
           {translate(other, 'done.dua')}
         </T>
       </View>

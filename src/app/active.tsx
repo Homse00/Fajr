@@ -1,3 +1,4 @@
+import { clock } from '@/utils/clock';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { Redirect, router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
@@ -16,11 +17,11 @@ const KEEP_AWAKE_TAG = 'fajr-active';
 
 export default function ActiveScreen() {
   const { session, stats, settings, updateSettings, cancelToday, cancelAll, ring, t, dir } = useFajr();
-  const [now, setNow] = useState(() => new Date());
+  const [now, setNow] = useState(() => clock.now());
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 15_000);
+    const timer = setInterval(() => setNow(clock.now()), 15_000);
     return () => clearInterval(timer);
   }, []);
 

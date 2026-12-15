@@ -1,3 +1,4 @@
+import { clock } from '@/utils/clock';
 import { Redirect, router } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
@@ -37,7 +38,7 @@ export default function HomeScreen() {
 
   const firstDay = useMemo(() => {
     if (rangeError) return null;
-    const now = new Date();
+    const now = clock.now();
     return resolveFirstDate(start, end, intervalMinutes, now).getTime() === startOfDay(now).getTime()
       ? t('home.today')
       : t('home.tomorrow');

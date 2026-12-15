@@ -1,3 +1,4 @@
+import { nowMs } from '@/utils/clock';
 import * as Haptics from 'expo-haptics';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { router } from 'expo-router';
@@ -34,11 +35,11 @@ export default function RingingScreen() {
 
   const next = useMemo(() => {
     if (!session) return null;
-    const after = Math.max(Date.now(), ringingFireAt ?? 0);
+    const after = Math.max(nowMs(), ringingFireAt ?? 0);
     return pendingAlarms(session, new Date(after))[0] ?? null;
   }, [ringingFireAt, session]);
 
-  const now = ringingFireAt ?? Date.now();
+  const now = ringingFireAt ?? nowMs();
 
   const onSnooze = async () => {
     setBusy('snooze');

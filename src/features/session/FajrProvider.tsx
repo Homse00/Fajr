@@ -1,3 +1,4 @@
+import { clock, nowMs } from '@/utils/clock';
 import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
@@ -96,7 +97,7 @@ export function FajrProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const apply = useCallback(async (result: SyncResult | null) => {
-    if (!result || manager.isOver(result.session, new Date())) {
+    if (!result || manager.isOver(result.session, clock.now())) {
       setSession(null);
       setStats({ scheduledNow: 0, waiting: 0 });
       await clearSession();
@@ -112,7 +113,7 @@ export function FajrProvider({ children }: { children: React.ReactNode }) {
       serial(async () => {
         const current = sessionRef.current;
         if (!current) return;
-        await apply(await manager.sync(current, new Date(), texts));
+        await apply(await manager.sync(current, clock.now(), texts));
       }),
     [apply, manager, serial, texts],
   );
@@ -132,7 +133,7 @@ export function FajrProvider({ children }: { children: React.ReactNode }) {
       }
       if (storedSession) {
         sessionRef.current = storedSession;
-        await serial(async () => apply(await manager.sync(storedSession, new Date(), texts)));
+        await serial(async () => apply(await manager.sync(storedSession, clock.now(), texts)));
       }
       setReady(true);
     })();
@@ -153,7 +154,7 @@ export function FajrProvider({ children }: { children: React.ReactNode }) {
 
   const ringingRef = useRef<number | null>(null);
   const ring = useCallback((fireAt?: number) => {
-    const at = fireAt ?? Date.now();
+    const at = fireAt ?? nowMs();
     if (fireAt && fireAt <= lastRung.current) return;
     if (fireAt) lastRung.current = Math.max(lastRung.current, at);
     setRingingIsTest(fireAt === undefined);
@@ -180,7 +181,7 @@ export function FajrProvider({ children }: { children: React.ReactNode }) {
         setRingingFireAt(null);
         ringingRef.current = null;
         if (!current) return;
-        const now = new Date();
+        const now = clock.now();
         const day = activeDay(current, now);
         const result = await manager.markAwake(current, now, texts);
         if (day) await recordCompletion({ dayKey: day.dayKey, completedAt: now.getTime() });
@@ -196,7 +197,7 @@ export function FajrProvider({ children }: { children: React.ReactNode }) {
         ringingRef.current = null;
         const current = sessionRef.current;
         if (!current) return;
-        await apply(await manager.snooze(current, new Date(), texts));
+        await apply(await manager.snooze(current, clock.now(), texts));
       }),
     [apply, manager, serial, texts],
   );
@@ -223,7 +224,7 @@ export function FajrProvider({ children }: { children: React.ReactNode }) {
       } else {
         // Vanligt tryck på notisen: visa larmskärmen om larmet är aktuellt.
         const interval = (sessionRef.current?.intervalMinutes ?? 5) * 60_000;
-        if (Date.now() - data.fireAt < interval) ring(data.fireAt);
+        if (nowMs() - data.fireAt < interval) ring(data.fireAt);
         else void refresh();
       }
     };
@@ -245,7 +246,7 @@ export function FajrProvider({ children }: { children: React.ReactNode }) {
     if (!isAlarmData(data) || data.sessionId !== sessionRef.current?.id) return;
     if (lastResponse.actionIdentifier === ACTION_AWAKE) {
       void awake().then(() => router.replace('/done'));
-    } else if (Date.now() - data.fireAt < (sessionRef.current?.intervalMinutes ?? 5) * 60_000) {
+    } else if (nowMs() - data.fireAt < (sessionRef.current?.intervalMinutes ?? 5) * 60_000) {
       ring(data.fireAt);
     }
   }, [awake, lastResponse, ready, ring]);
@@ -254,7 +255,7 @@ export function FajrProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!session) return;
     const timer = setInterval(() => {
-      const now = Date.now();
+      const now = nowMs();
       const due = session.days
         .filter((d) => d.status === 'upcoming')
         .flatMap((d) => d.alarms)
@@ -281,8 +282,8 @@ export function FajrProvider({ children }: { children: React.ReactNode }) {
         const perm = await service.requestPermission();
         setPermission(perm);
         if (perm !== 'granted') return { ok: false, error: 'permissionDenied' };
-        lastRung.current = Date.now();
-        const result = await manager.start({ ...settings, now: new Date(), texts });
+        lastRung.current = nowMs();
+        const result = await manager.start({ ...settings, now: clock.now(), texts });
         await apply(result);
         return { ok: true };
       }),
@@ -294,7 +295,7 @@ export function FajrProvider({ children }: { children: React.ReactNode }) {
       serial(async () => {
         const current = sessionRef.current;
         if (!current) return;
-        await apply(await manager.cancelToday(current, new Date(), texts));
+        await apply(await manager.cancelToday(current, clock.now(), texts));
       }),
     [apply, manager, serial, texts],
   );
