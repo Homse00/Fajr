@@ -1,7 +1,7 @@
 /** Klockslag i formatet "HH:MM" (24-timmars). */
 export type TimeString = string;
 
-export type Language = 'en' | 'ar';
+export type Language = 'en' | 'ar' | 'sv';
 
 export type SoundId = 'deep-wake' | 'gentle-rise' | 'strong-alarm' | 'classic' | 'fajr-bell';
 
@@ -16,6 +16,8 @@ export interface AlarmSettings {
   language: Language;
   mode: SessionMode;
   keepScreenOn: boolean;
+  /** Manuella tider, eller Fajr till soluppgång från vald stad. */
+  fajrSource: FajrSource;
 }
 
 export type DayStatus = 'upcoming' | 'completed' | 'cancelled' | 'ended';
@@ -46,3 +48,52 @@ export interface CompletionRecord {
   dayKey: string;
   completedAt: number;
 }
+
+// ---------------------------------------------------------------------------
+// Bönetider (Adhan-sidan och Fajr-sidans API-läge)
+
+export type PrayerName = 'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha';
+export type TimeKey = PrayerName | 'sunrise';
+
+/** En dags tider som "HH:MM" i stadens lokala tid. */
+export interface PrayerDay {
+  date: string;
+  fajr: TimeString;
+  sunrise: TimeString;
+  dhuhr: TimeString;
+  asr: TimeString;
+  maghrib: TimeString;
+  isha: TimeString;
+}
+
+/**
+ * Var användaren bor. Sverige använder Islamiska förbundets tabeller,
+ * alla andra länder Aladhan-API:et.
+ */
+export type PrayerLocation =
+  | { kind: 'sweden'; citySlug: string; cityName: string }
+  | { kind: 'world'; city: string; country: string; method: number };
+
+export interface PrayerReminder {
+  /** Påminnelse vid själva bönetiden (spelar vald adhan). */
+  atTime: boolean;
+  /** Minuter före bönetiden, eller null för ingen. */
+  before: number | null;
+  /** Minuter efter bönetiden, eller null för ingen. */
+  after: number | null;
+}
+
+export interface AdhanSettings {
+  location: PrayerLocation | null;
+  adhanId: string;
+  /** Separat (mjukare) adhan för Fajr om användaren vill. */
+  fajrAdhanId: string;
+  reminders: Record<PrayerName, PrayerReminder>;
+}
+
+/** Vilka böner som är bedda en viss dag. */
+export type HabitDay = Partial<Record<PrayerName, boolean>>;
+export type HabitLog = Record<string, HabitDay>;
+
+/** Var Fajr-sidan hämtar sina tider. */
+export type FajrSource = 'manual' | 'location';

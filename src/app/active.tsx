@@ -31,7 +31,7 @@ export default function ActiveScreen() {
     return () => void deactivateKeepAwake(KEEP_AWAKE_TAG);
   }, [settings.keepScreenOn]);
 
-  if (!session) return <Redirect href="/" />;
+  if (!session) return <Redirect href="/fajr" />;
 
   const summary = sessionSummary(session, now);
   const day = activeDay(session, now);
@@ -113,7 +113,7 @@ export default function ActiveScreen() {
           title={t('active.cancelWeek')}
           onPress={async () => {
             await cancelAll();
-            router.replace('/');
+            router.replace('/fajr');
           }}
         />
       )}

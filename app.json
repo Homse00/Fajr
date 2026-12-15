@@ -28,7 +28,14 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "bundler": "metro",
+      "name": "FAJR",
+      "shortName": "FAJR",
+      "themeColor": "#0B1028",
+      "backgroundColor": "#0B1028",
+      "lang": "sv"
     },
     "plugins": [
       "expo-router",
@@ -47,6 +54,9 @@
           ]
         }
       ]
-    ]
+    ],
+    "experiments": {
+      "baseUrl": "/Fajr"
+    }
   }
 }

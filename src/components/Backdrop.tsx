@@ -21,7 +21,7 @@ function starPath(cx: number, cy: number, r: number): string {
  */
 export function Backdrop() {
   return (
-    <View style={StyleSheet.absoluteFill} pointerEvents="none">
+    <View style={[StyleSheet.absoluteFill, styles.clip]} pointerEvents="none">
       <LinearGradient
         colors={[colors.night, colors.nightHigh, colors.horizonGlow]}
         locations={[0, 0.62, 1]}
@@ -37,5 +37,6 @@ export function Backdrop() {
 }
 
 const styles = StyleSheet.create({
+  clip: { overflow: 'hidden' },
   star: { position: 'absolute', top: -110, right: -120 },
 });

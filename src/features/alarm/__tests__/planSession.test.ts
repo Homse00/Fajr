@@ -68,3 +68,24 @@ describe('planSession', () => {
     expect(activeDay(s, new Date(2026, 11, 16, 12, 0))!.dayKey).toBe('2026-12-17');
   });
 });
+
+describe('planSession with per-day windows (times from a city)', () => {
+  const windows: Record<string, { start: string; end: string }> = {
+    '2026-12-15': { start: '05:58', end: '08:38' },
+    '2026-12-16': { start: '05:59', end: '08:39' },
+  };
+  const windowFor = (d: Date) => windows[dayKeyOf(d)] ?? null;
+
+  it('uses each morning its own Fajr-to-sunrise window', () => {
+    const s = planSession({ ...base, intervalMinutes: 10, mode: 'week', now: new Date(2026, 11, 14, 22, 0), windowFor });
+    expect(s.days.map((d) => d.dayKey)).toEqual(['2026-12-15', '2026-12-16']);
+    expect(formatClock(s.days[0]!.alarms[0]!)).toBe('05:58');
+    expect(formatClock(s.days[1]!.alarms[0]!)).toBe('05:59');
+    expect(formatClock(s.days[1]!.alarms[s.days[1]!.alarms.length - 1]!)).toBe('08:39');
+  });
+
+  it('skips mornings without times', () => {
+    const s = planSession({ ...base, mode: 'today', now: new Date(2026, 11, 16, 9, 0), windowFor });
+    expect(s.days).toHaveLength(0);
+  });
+});

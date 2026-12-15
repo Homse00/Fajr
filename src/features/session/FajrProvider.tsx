@@ -2,10 +2,10 @@ import { clock, nowMs } from '@/utils/clock';
 import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { DEFAULT_SETTINGS } from '@/constants/defaults';
 import { validateAlarmRange, type AlarmRangeErrorCode } from '@/features/alarm/generateAlarmTimes';
-import { activeDay, pendingAlarms } from '@/features/alarm/planSession';
+import { activeDay, pendingAlarms, type WindowFor } from '@/features/alarm/planSession';
 import { directionFor, type Direction } from '@/i18n/useDirection';
 import { translate, type Params } from '@/i18n/translate';
 import { createAlarmService } from '@/services/alarm';
@@ -17,8 +17,10 @@ import type { AlarmSession, AlarmSettings } from '@/types';
 import { formatClock } from '@/utils/time';
 import { SessionManager, type AlarmTexts, type SyncResult } from './sessionManager';
 
+const isWeb = Platform.OS === 'web';
+
 // När FAJR är öppen visas ingen banner; appen tar över med larmskärmen och ett loopande ljud.
-Notifications.setNotificationHandler({
+if (!isWeb) Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowBanner: false,
     shouldShowList: true,
@@ -27,7 +29,7 @@ Notifications.setNotificationHandler({
   }),
 });
 
-export type StartResult = { ok: true } | { ok: false; error: AlarmRangeErrorCode | 'permissionDenied' };
+export type StartResult = { ok: true } | { ok: false; error: AlarmRangeErrorCode | 'permissionDenied' | 'noTimes' };
 
 interface FajrContextValue {
   ready: boolean;
@@ -38,7 +40,8 @@ interface FajrContextValue {
   t: (key: string, params?: Params) => string;
   dir: Direction;
   updateSettings: (patch: Partial<AlarmSettings>) => void;
-  startAlarms: () => Promise<StartResult>;
+  /** Startar Fajr-larmen. `windowFor` ger varje morgon egna tider (läget "Från min stad"). */
+  startAlarms: (windowFor?: WindowFor) => Promise<StartResult>;
   awake: () => Promise<void>;
   snooze: () => Promise<void>;
   cancelToday: () => Promise<void>;
@@ -58,6 +61,11 @@ export function useFajr(): FajrContextValue {
   if (!ctx) throw new Error('useFajr must be used inside <FajrProvider>');
   return ctx;
 }
+
+/** På webben finns inga notissvar att läsa. */
+const useLastResponse: () => Notifications.NotificationResponse | null | undefined = isWeb
+  ? () => null
+  : Notifications.useLastNotificationResponse;
 
 export function FajrProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
@@ -204,6 +212,7 @@ export function FajrProvider({ children }: { children: React.ReactNode }) {
 
   // Notiser: när ett larm kommer medan appen är öppen, och när man trycker på en notis eller knapp.
   useEffect(() => {
+    if (isWeb) return;
     const received = Notifications.addNotificationReceivedListener((n) => {
       const data = n.request.content.data;
       if (!isAlarmData(data) || data.sessionId !== sessionRef.current?.id) return;
@@ -236,7 +245,7 @@ export function FajrProvider({ children }: { children: React.ReactNode }) {
   }, [awake, refresh, ring, snooze]);
 
   // Kallstart: appen öppnades via en notis.
-  const lastResponse = Notifications.useLastNotificationResponse();
+  const lastResponse = useLastResponse();
   useEffect(() => {
     if (!ready || !lastResponse) return;
     const key = `${lastResponse.notification.request.identifier}:${lastResponse.actionIdentifier}`;
@@ -275,15 +284,15 @@ export function FajrProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const startAlarms = useCallback(
-    (): Promise<StartResult> =>
+    (windowFor?: WindowFor): Promise<StartResult> =>
       serial(async () => {
-        const error = validateAlarmRange(settings.start, settings.end, settings.intervalMinutes);
+        const error = windowFor ? null : validateAlarmRange(settings.start, settings.end, settings.intervalMinutes);
         if (error) return { ok: false, error };
         const perm = await service.requestPermission();
         setPermission(perm);
         if (perm !== 'granted') return { ok: false, error: 'permissionDenied' };
         lastRung.current = nowMs();
-        const result = await manager.start({ ...settings, now: clock.now(), texts });
+        const result = await manager.start({ ...settings, now: clock.now(), texts, windowFor });
         await apply(result);
         return { ok: true };
       }),

@@ -3,9 +3,14 @@ import type { AlarmSession, SessionDay, SessionMode, SoundId, TimeString } from 
 import { addDays, dayKeyOf, startOfDay } from '@/utils/time';
 import { generateAlarmTimes, upcomingAlarms } from './generateAlarmTimes';
 
+/** Fajr-fönster för ett visst datum (t.ex. Fajr till soluppgång från en stads tabell). */
+export type WindowFor = (date: Date) => { start: TimeString; end: TimeString } | null;
+
 export interface PlanInput {
   start: TimeString;
   end: TimeString;
+  /** Om satt: varje morgon får sitt eget fönster i stället för start/end. */
+  windowFor?: WindowFor;
   intervalMinutes: number;
   soundId: SoundId;
   mode: SessionMode;
@@ -17,22 +22,31 @@ export interface PlanInput {
  * Vilken morgon gäller "nästa Fajr"? I dag om minst ett larm återstår i dag,
  * annars i morgon. Trycker man START klockan 22:00 gäller det alltså nästa morgon.
  */
-export function resolveFirstDate(start: TimeString, end: TimeString, intervalMinutes: number, now: Date): Date {
+export function resolveFirstDate(
+  start: TimeString,
+  end: TimeString,
+  intervalMinutes: number,
+  now: Date,
+  windowFor?: WindowFor,
+): Date {
   const today = startOfDay(now);
-  const todays = upcomingAlarms(generateAlarmTimes(start, end, intervalMinutes, today), now);
+  const w = windowFor ? windowFor(today) : { start, end };
+  const todays = w ? upcomingAlarms(generateAlarmTimes(w.start, w.end, intervalMinutes, today), now) : [];
   return todays.length > 0 ? today : addDays(today, 1);
 }
 
 /** Bygger en ny session. Passerade larm i dag tas bort; första larmet blir nästa kommande. */
 export function planSession(input: PlanInput): AlarmSession {
-  const { start, end, intervalMinutes, now } = input;
-  const first = resolveFirstDate(start, end, intervalMinutes, now);
+  const { start, end, intervalMinutes, now, windowFor } = input;
+  const first = resolveFirstDate(start, end, intervalMinutes, now, windowFor);
   const dayCount = input.mode === 'week' ? WEEK_LENGTH_DAYS : 1;
 
   const days: SessionDay[] = [];
   for (let i = 0; i < dayCount; i += 1) {
     const date = addDays(first, i);
-    const alarms = upcomingAlarms(generateAlarmTimes(start, end, intervalMinutes, date), now).map((d) =>
+    const w = windowFor ? windowFor(date) : { start, end };
+    if (!w) continue;
+    const alarms = upcomingAlarms(generateAlarmTimes(w.start, w.end, intervalMinutes, date), now).map((d) =>
       d.getTime(),
     );
     if (alarms.length === 0) continue;

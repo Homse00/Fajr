@@ -1,15 +1,21 @@
 # FAJR
 
-FAJR hjälper dig att vakna till Fajr-bönen. Du anger själv när Fajr börjar och slutar och hur ofta larmet ska upprepas. Appen försöker sedan väcka dig under hela fönstret, tills du trycker **I'm awake** eller tills sluttiden har passerat.
+FAJR finns nu som **webbplats** med två sidor som du väljer mellan högst upp:
 
-Appen räknar inte ut bönetider, använder inte din plats, har ingen server och fungerar helt offline.
+- **Bönetider**: alla fem bönerna för din stad, påminnelse före och efter varje bön, adhan vid bönetiden (sju inspelningar att välja mellan) och en vanespårare för de fem bönerna.
+- **Fajr**: det ursprungliga Fajr-larmet. Du skriver in Fajr-start och Fajr-slut själv eller hämtar dem från din stad, och du följer din Fajr-vana som stjärnor i en månadskalender.
 
-> **Ärligt om läget just nu:** den här versionen körs i **Expo Go** och använder **lokala notiser**. En notis är inte samma sak som ett riktigt larm i Klocka-appen. Läs [Kända begränsningar](#8-kända-begränsningar) innan du litar på appen en viktig morgon.
+Webbplatsen: **https://homse00.github.io/Fajr/** (se [Webbplatsen](#webbplatsen) för hur den publiceras).
+
+Samma kod blir senare en iPhone-app. Fajr-sidan fungerar redan i **Expo Go** på telefonen.
+
+> **Ärligt om läget just nu:** en webbplats kan bara visa notiser och spela adhan **medan fliken är öppen**. I Expo Go är larmen lokala notiser, inte riktiga larm i Klocka-appen. Läs [Kända begränsningar](#8-kända-begränsningar) innan du litar på något av dem en viktig morgon.
 
 ---
 
 ## Innehåll
 
+- [Webbplatsen](#webbplatsen)
 1. [Vad appen gör](#1-vad-appen-gör)
 2. [Tekniker](#2-tekniker)
 3. [Installera beroenden](#3-installera-beroenden)
@@ -24,6 +30,56 @@ Appen räknar inte ut bönetider, använder inte din plats, har ingen server och
 12. [Publicera på App Store i framtiden](#12-publicera-på-app-store-i-framtiden)
 13. [Så använder du appen varje dag](#13-så-använder-du-appen-varje-dag)
 14. [Projektstruktur och tester](#14-projektstruktur-och-tester)
+
+---
+
+## Webbplatsen
+
+### Två sidor
+
+| Sida | Innehåll |
+|---|---|
+| Bönetider (`/adhan`) | Nästa bön med nedräkning, dagens sex tider (med soluppgång), en ring att bocka i för varje bön, veckans prickar och antal dagar i rad med alla fem. Under **Påminnelser och adhan** väljer du för varje bön: adhan vid tiden (på/av), påminnelse före (5–60 min) och påminnelse efter (5–60 min), samt vilken adhan som spelas (en för Fajr, en för övriga). |
+| Fajr (`/fajr`) | Fajr-larmet som förut. Välj **Skriv in själv** eller **Från min stad**. Med stad används varje dags egen Fajr-tid som start och soluppgången som slut. Under larmet finns Fajr-stjärnorna: en stjärna för varje morgon du bett Fajr, din svit och ditt rekord. |
+
+Exempel: Asr är 13:25. Sätt "före" till 10 min och "efter" till 15 min. Då får du en notis 13:15, adhan 13:25 och en påminnelse 13:40.
+
+### Varifrån tiderna kommer
+
+- **Sverige**: [Islamiska förbundet](https://www.islamiskaforbundet.se/bonetider/), 111 städer. Deras sida kan inte läsas direkt från en webbläsare, så `scripts/fetch-se-times.mjs` hämtar tabellerna och sparar dem som JSON i `public/data/se/`. GitHub Actions kör skriptet den 1:a och 15:e varje månad. Tiderna tillhör Islamiska förbundet och visas med källa.
+- **Andra länder**: [Aladhan API](https://aladhan.com/prayer-times-api) (`calendarByCity`), gratis och utan nyckel. Du väljer beräkningsmetod (standard: Muslim World League).
+
+Tiderna sparas i webbläsaren, så en hämtad månad fungerar även utan nät.
+
+### Adhan-ljuden
+
+De sju inspelningarna spelas direkt från Aladhans server (`cdn.aladhan.com/audio/adhans/`), samma som på [aladhan.com/play](https://aladhan.com/play/Stockholm/Sweden): Mishary Rashid Alafasy (tre versioner, varav en från Dubai One TV), Ahmad al-Nafees, Hafiz Mustafa Özcan, Karl Jenkins (*The Armed Man: A Mass for Peace*) och Mansour Al-Zahrani.
+
+> Aladhan säger att ljuden får användas fritt, men inspelningarna kan ha egna rättigheter. **Karl Jenkins version är ett upphovsrättsskyddat verk.** Den går bra att spela på en privat webbplats, men ta bort den eller fråga om lov innan appen läggs ut i App Store.
+
+### Begränsningar på webben
+
+- Notiser och adhan fungerar **bara medan fliken är öppen**. Stäng inte fliken och låt inte datorn somna. Det här löses först i den riktiga appen.
+- Webbläsare spelar inte ljud förrän du har tryckt någonstans. Tryck därför på **Tillåt notiser och ljud** varje gång du öppnar sidan.
+- På iPhone visar Safari bara webbnotiser om sidan är tillagd på hemskärmen (Dela → Lägg till på hemskärmen).
+
+### Publicera och uppdatera
+
+Webbplatsen byggs av `.github/workflows/pages.yml` och läggs på GitHub Pages:
+
+1. Öppna repot på GitHub → **Settings** → **Pages**.
+2. Under **Build and deployment** väljer du **Source: GitHub Actions**.
+3. Gå till **Actions** → **Bygg och publicera webbplatsen** → **Run workflow**.
+
+Efter några minuter finns sidan på `https://homse00.github.io/Fajr/`. Varje ny push bygger om den, och två gånger i månaden hämtas nya svenska tider automatiskt.
+
+Köra lokalt:
+
+```bash
+npm run web                          # utvecklingsserver i webbläsaren
+node scripts/fetch-se-times.mjs 2    # hämta svenska tider (denna + nästa månad)
+npx expo export --platform web       # bygg till mappen dist/
+```
 
 ---
 
@@ -300,28 +356,37 @@ Projektet fungerar fortsatt utan AlarmKit.
 
 ```
 src/
-  app/            Skärmar (Expo Router): index, active, ringing, done, sounds, settings
+  app/            Skärmar (Expo Router): adhan, fajr, reminders, location, active, ringing, done, sounds, settings
   components/     Återanvändbara UI-delar: T, Button, Card, TimeCard, HorizonTimeline …
   features/
     alarm/        Ren larmlogik: generateAlarmTimes, planSession
     session/      SessionManager (larmsession) och FajrProvider (appens tillstånd)
+    prayer/       PrayerProvider: plats, bönetider, påminnelser, vanor
+    adhan/        Planering av påminnelser före/vid/efter
+    habits/       Vanespårare, sviter och stjärnkalender
   services/
     alarm/        AlarmService-gränssnittet + NotificationAlarmService
-    sound/        Uppspelning av larmljud
+    sound/        Uppspelning av larmljud och adhan
+    prayerTimes/  Islamiska förbundet (JSON) och Aladhan API
+    notify/       Webbnotiser och schemaläggning av påminnelser
   storage/        AsyncStorage: inställningar, session, historik
-  i18n/           en.json, ar.json, översättning och RTL
+  i18n/           en.json, ar.json, sv.json, översättning och RTL
   constants/      Tema, ljud, gränser, standardvärden
   types/          Gemensamma typer
   utils/          Tid och klocka
   __tests__/      Röktester av hela appen
 assets/sounds/    Fem egna larmljud (16 s, WAV)
-scripts/          make_sounds.py, som skapar ljuden
+scripts/          make_sounds.py (ljuden), fetch-se-times.mjs (svenska bönetider)
+public/data/se/   Islamiska förbundets tider som JSON
 ```
 
 **Tester** (`npm test`):
 - `generateAlarmTimes`: 03:15–05:45 var 5:e minut (31 larm), 1 och 10 minuters intervall, start = slut, ogiltiga intervall, passerade tider, dubbletter, datumbyte och sommartid (vår och höst, Europe/Stockholm).
 - `planSession`: kväll, mitt i fönstret, efter fönstret, 7 morgnar och 64-gränsen.
 - `SessionManager`: inga dubbletter, I'm awake 04:05 avbryter 04:10–05:45, veckoläge, snooze och påfyllning.
-- Röktester av hela appen: startskärmen, START schemalägger 31 notiser från 03:15, larmskärmen → I'm awake → klar-skärmen, samt arabiska med RTL.
+- Bönetider: tolkning av Aladhan och Islamiska förbundet (riktig data, Stockholm december 2026).
+- Påminnelser: Asr 13:25 med 10 min före och 15 min efter ger 13:15, 13:25 och 13:40; passerade tider hoppas över.
+- Vanor: bocka i/ur, svit (även när dagens bön inte är bockad än), rekord, månadskalender.
+- Röktester av hela appen: Bönetider-sidan (välj stad, dagens tider, bocka i en bön), Fajr-sidan, START schemalägger 31 notiser från 03:15, larmskärmen → I'm awake → klar-skärmen, samt arabiska med RTL.
 
 **Ljuden** är skapade för FAJR med `scripts/make_sounds.py` och är fria att använda.

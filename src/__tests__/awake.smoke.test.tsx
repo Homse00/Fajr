@@ -54,6 +54,10 @@ jest.mock('expo-keep-awake', () => ({
 const routes = {
   _layout: require('@/app/_layout').default,
   index: require('@/app/index').default,
+  fajr: require('@/app/fajr').default,
+  adhan: require('@/app/adhan').default,
+  reminders: require('@/app/reminders').default,
+  location: require('@/app/location').default,
   active: require('@/app/active').default,
   ringing: require('@/app/ringing').default,
   done: require('@/app/done').default,
@@ -72,7 +76,7 @@ beforeEach(() => {
   clock.now = () => new Date(fakeNow);
 });
 it("I'm awake from the alarm screen cancels the rest and shows the completion screen", async () => {
-  renderRouter(routes, { initialUrl: '/' });
+  renderRouter(routes, { initialUrl: '/fajr' });
   fireEvent.press(await screen.findByText('Start Fajr alarms'));
   await screen.findByText('Fajr alarms active', {}, { timeout: 8000 });
   // Klockan blir 04:05 och larmet för 04:05 har levererats av iOS.

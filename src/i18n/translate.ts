@@ -1,9 +1,10 @@
 import type { Language } from '@/types';
 import ar from './ar.json';
 import en from './en.json';
+import sv from './sv.json';
 
 type Dict = { [key: string]: string | Dict };
-const dictionaries: Record<Language, Dict> = { en, ar };
+const dictionaries: Record<Language, Dict> = { en, ar, sv };
 
 export type Params = Record<string, string | number>;
 

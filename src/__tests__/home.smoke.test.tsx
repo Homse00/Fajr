@@ -54,6 +54,10 @@ jest.mock('expo-keep-awake', () => ({
 const routes = {
   _layout: require('@/app/_layout').default,
   index: require('@/app/index').default,
+  fajr: require('@/app/fajr').default,
+  adhan: require('@/app/adhan').default,
+  reminders: require('@/app/reminders').default,
+  location: require('@/app/location').default,
   active: require('@/app/active').default,
   ringing: require('@/app/ringing').default,
   done: require('@/app/done').default,
@@ -72,7 +76,7 @@ beforeEach(() => {
   clock.now = () => new Date(fakeNow);
 });
 it('renders the home screen with the default Fajr window and 31 alarms', async () => {
-  renderRouter(routes, { initialUrl: '/' });
+  renderRouter(routes, { initialUrl: '/fajr' });
   expect(await screen.findByText('Wake up for your prayer.')).toBeTruthy();
   expect(screen.getAllByText('03:15').length).toBeGreaterThan(0);
   expect(screen.getAllByText('05:45').length).toBeGreaterThan(0);

@@ -5,14 +5,20 @@
     "start": "Fajr start",
     "end": "Fajr end",
     "repeatEvery": "Repeat every",
-    "minutes": { "one": "{count} minute", "other": "{count} minutes" },
+    "minutes": {
+      "one": "{count} minute",
+      "other": "{count} minutes"
+    },
     "decrease": "Shorter interval",
     "increase": "Longer interval",
     "sound": "Alarm sound",
     "schedule": "Activate for",
     "modeToday": "Next Fajr",
     "modeWeek": "7 mornings",
-    "preview": { "one": "{count} alarm scheduled", "other": "{count} alarms scheduled" },
+    "preview": {
+      "one": "{count} alarm scheduled",
+      "other": "{count} alarms scheduled"
+    },
     "previewWeek": "{count} alarms each morning, 7 mornings",
     "limitNote": "iPhone holds at most 64 scheduled notifications per app. FAJR schedules the first {budget} now and adds the rest each time you open the app.",
     "startButton": "Start Fajr alarms",
@@ -32,9 +38,15 @@
   },
   "active": {
     "title": "Fajr alarms active",
-    "every": { "one": "Every minute", "other": "Every {count} minutes" },
+    "every": {
+      "one": "Every minute",
+      "other": "Every {count} minutes"
+    },
     "next": "Next alarm",
-    "remaining": { "one": "{count} alarm left this morning", "other": "{count} alarms left this morning" },
+    "remaining": {
+      "one": "{count} alarm left this morning",
+      "other": "{count} alarms left this morning"
+    },
     "waiting": "{scheduled} scheduled now, {waiting} added when you open FAJR",
     "weekDays": "Morning {current} of {total}",
     "cancelToday": "Cancel today's alarms",
@@ -55,7 +67,9 @@
   "done": {
     "title": "You're awake.",
     "dua": "May Allah accept your Fajr.",
-    "button": "Done"
+    "button": "Done",
+    "markFajr": "I prayed Fajr",
+    "fajrMarked": "Added to your Fajr stars"
   },
   "sounds": {
     "title": "Alarm sound",
@@ -78,12 +92,135 @@
     "aboutBody": "FAJR schedules local notifications from your start time to your end time. Nothing is calculated and nothing leaves your phone. Alarms only start when you press Start Fajr alarms.",
     "limitsTitle": "Limits in this version",
     "limitsBody": "Notifications follow silent mode and Focus, play their sound once, and are not equal to the Clock app's alarms. A true system alarm needs Apple's AlarmKit and a standalone build of the app.",
-    "back": "Back"
+    "back": "Back",
+    "swedish": "Svenska"
   },
   "notification": {
     "title": "Time for Fajr",
     "body": "Fajr alarm {time}. Tap to open, or hold for Snooze and I'm awake.",
     "actionSnooze": "Snooze",
     "actionAwake": "I'm awake"
+  },
+  "nav": {
+    "adhan": "Prayer times",
+    "fajr": "Fajr"
+  },
+  "prayers": {
+    "fajr": "Fajr",
+    "sunrise": "Sunrise",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Isha"
+  },
+  "months": {
+    "1": "January",
+    "2": "February",
+    "3": "March",
+    "4": "April",
+    "5": "May",
+    "6": "June",
+    "7": "July",
+    "8": "August",
+    "9": "September",
+    "10": "October",
+    "11": "November",
+    "12": "December"
+  },
+  "weekdaysShort": {
+    "0": "Sun",
+    "1": "Mon",
+    "2": "Tue",
+    "3": "Wed",
+    "4": "Thu",
+    "5": "Fri",
+    "6": "Sat"
+  },
+  "adhan": {
+    "title": "Prayer times",
+    "subtitle": "Your five prayers, on time.",
+    "next": "Next prayer",
+    "inHours": "in {h} h {m} min",
+    "inMinutes": "in {m} min",
+    "chooseLocation": "Choose where you live",
+    "chooseLocationBody": "Sweden uses Islamiska förbundet's tables. Other countries use Aladhan.",
+    "locationButton": "Choose city",
+    "change": "Change",
+    "sourceSweden": "Islamiska förbundet",
+    "sourceWorld": "Aladhan",
+    "loading": "Loading prayer times…",
+    "loadError": "Could not load prayer times: {error}",
+    "retry": "Try again",
+    "enableTitle": "Turn on reminders",
+    "enableBody": "A website can only play the adhan and show notifications while the page is open. Keep this tab open.",
+    "enableButton": "Allow notifications and sound",
+    "enabled": "Reminders are on while this page is open.",
+    "blocked": "Notifications are blocked in this browser. The adhan still plays while the page is open.",
+    "reminders": "Reminders and adhan",
+    "today": "Today",
+    "markHint": "Tap a prayer when you have prayed it.",
+    "week": "This week",
+    "todayCount": "{count} of 5 prayed today",
+    "streak": {
+      "one": "{count} day in a row with all five",
+      "other": "{count} days in a row with all five"
+    },
+    "before": "{m} min before",
+    "after": "{m} min after",
+    "atTime": "Adhan",
+    "notifyBefore": "{prayer} in {m} minutes",
+    "notifyAt": "It is time for {prayer}",
+    "notifyAfter": "{prayer} was {m} minutes ago. Have you prayed?",
+    "playing": "Adhan is playing",
+    "stop": "Stop adhan"
+  },
+  "reminders": {
+    "title": "Reminders and adhan",
+    "adhan": "Adhan",
+    "fajrAdhan": "Adhan for Fajr",
+    "preview": "Play",
+    "stop": "Stop",
+    "atTime": "Adhan at prayer time",
+    "before": "Reminder before",
+    "after": "Reminder after",
+    "off": "Off",
+    "minutes": "{count} min",
+    "note": "Adhan recordings stream from aladhan.com, so the first play needs internet."
+  },
+  "location": {
+    "title": "Where do you live?",
+    "sweden": "Sweden",
+    "world": "Other country",
+    "search": "Search city",
+    "swedenNote": "Times from Islamiska förbundet (islamiskaforbundet.se).",
+    "city": "City",
+    "country": "Country",
+    "method": "Calculation method",
+    "save": "Save",
+    "worldNote": "Times from Aladhan (aladhan.com).",
+    "checking": "Checking…",
+    "notFound": "No prayer times found for that city. Check the spelling, in English, e.g. London, United Kingdom.",
+    "noCities": "Could not load the list of Swedish cities."
+  },
+  "fajrPage": {
+    "source": "Fajr times",
+    "manual": "Enter myself",
+    "fromCity": "From my city",
+    "fromCityNote": "Fajr to sunrise in {city}, new times every morning.",
+    "noCity": "Choose your city first.",
+    "chooseCity": "Choose city",
+    "stars": "Fajr stars",
+    "starsMonth": {
+      "one": "{count} star in {month}",
+      "other": "{count} stars in {month}"
+    },
+    "streak": {
+      "one": "{count} morning in a row",
+      "other": "{count} mornings in a row"
+    },
+    "best": "Best: {count}",
+    "markToday": "I prayed Fajr today",
+    "markedToday": "Fajr today is marked",
+    "webNote": "On the website the alarm only rings while this page is open. Keep the tab open, and the screen on, overnight."
   }
 }

@@ -3,7 +3,7 @@ import { soundById } from '@/constants/sounds';
 import type { SoundId } from '@/types';
 
 let player: AudioPlayer | null = null;
-let current: SoundId | null = null;
+let current: string | null = null;
 
 /** Spelar ljud även när iPhone står på ljudlöst, så länge FAJR är öppen. */
 async function prepareAudio() {
@@ -33,3 +33,14 @@ export function stopSound(): void {
 }
 
 export const playingSound = () => current;
+
+/** Spelar en ljudfil från en adress (t.ex. en adhan från aladhan.com). */
+export async function playUrl(url: string, loop = false): Promise<void> {
+  stopSound();
+  await prepareAudio();
+  player = createAudioPlayer({ uri: url });
+  player.loop = loop;
+  player.volume = 1;
+  current = url;
+  player.play();
+}

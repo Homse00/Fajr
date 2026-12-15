@@ -1,7 +1,7 @@
 import { SCHEDULE_BUDGET } from '@/constants/limits';
 import type { AlarmService } from '@/services/alarm/AlarmService';
 import type { AlarmSession, SessionMode, SoundId, TimeString } from '@/types';
-import { activeDay, desiredSchedule, expireDays, isSessionOver, planSession } from '@/features/alarm/planSession';
+import { activeDay, desiredSchedule, expireDays, isSessionOver, planSession, type WindowFor } from '@/features/alarm/planSession';
 
 export interface AlarmTexts {
   title: string;
@@ -16,6 +16,7 @@ export interface StartOptions {
   mode: SessionMode;
   now: Date;
   texts: AlarmTexts;
+  windowFor?: WindowFor;
 }
 
 export interface SyncResult {

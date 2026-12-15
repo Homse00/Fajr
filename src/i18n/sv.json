@@ -1,0 +1,226 @@
+{
+  "appName": "FAJR",
+  "subtitle": "Vakna till din bön.",
+  "home": {
+    "start": "Fajr börjar",
+    "end": "Fajr slutar",
+    "repeatEvery": "Upprepa var",
+    "minutes": {
+      "one": "{count} minut",
+      "other": "{count} minuter"
+    },
+    "decrease": "Kortare intervall",
+    "increase": "Längre intervall",
+    "sound": "Larmljud",
+    "schedule": "Aktivera för",
+    "modeToday": "Nästa Fajr",
+    "modeWeek": "7 morgnar",
+    "preview": {
+      "one": "{count} larm schemalagt",
+      "other": "{count} larm schemalagda"
+    },
+    "previewWeek": "{count} larm varje morgon, 7 morgnar",
+    "limitNote": "iPhone tillåter högst 64 schemalagda notiser per app. FAJR schemalägger de första {budget} nu och resten varje gång du öppnar appen.",
+    "startButton": "Starta Fajr-larm",
+    "settings": "Inställningar",
+    "firstOn": "Första larmet {day} kl. {time}",
+    "today": "i dag",
+    "tomorrow": "i morgon"
+  },
+  "errors": {
+    "END_BEFORE_START": "Fajr slutar måste vara efter Fajr börjar.",
+    "WINDOW_TOO_LONG": "Fönstret kan vara högst 6 timmar.",
+    "INVALID_START": "Välj en giltig starttid.",
+    "INVALID_END": "Välj en giltig sluttid.",
+    "INVALID_INTERVAL": "Välj ett intervall mellan 1 och 30 minuter.",
+    "permissionDenied": "Notiser är avstängda för appen. Öppna Inställningar på iPhone, välj Expo Go (eller FAJR) under Notiser och tillåt dem.",
+    "openSettings": "Öppna Inställningar"
+  },
+  "active": {
+    "title": "Fajr-larm aktiva",
+    "every": {
+      "one": "Varje minut",
+      "other": "Var {count}:e minut"
+    },
+    "next": "Nästa larm",
+    "remaining": {
+      "one": "{count} larm kvar i morse",
+      "other": "{count} larm kvar i morse"
+    },
+    "waiting": "{scheduled} schemalagda nu, {waiting} läggs till när du öppnar FAJR",
+    "weekDays": "Morgon {current} av {total}",
+    "cancelToday": "Avbryt dagens larm",
+    "cancelWeek": "Avbryt alla 7 morgnar",
+    "keepOpenTitle": "Starkast: låt FAJR vara öppen",
+    "keepOpenBody": "Låt appen vara öppen på laddaren. När ett larm infaller ringer FAJR med ett loopande ljud, även på ljudlöst. Om telefonen låses visar iPhone en vanlig notis i stället.",
+    "keepScreenOn": "Håll skärmen på",
+    "notAlarmNote": "Det här är notiser, inte systemlarm. De följer ljudlöst läge och Fokus, och varje ljud spelas en gång.",
+    "testButton": "Testa larmskärmen"
+  },
+  "ringing": {
+    "title": "Det är dags för Fajr",
+    "snooze": "Snooza",
+    "snoozeHint": "Nästa larm kl. {time}",
+    "lastAlarm": "Det här är sista larmet",
+    "awake": "Jag är vaken"
+  },
+  "done": {
+    "title": "Du är vaken.",
+    "dua": "Må Allah acceptera din Fajr.",
+    "button": "Klar",
+    "markFajr": "Jag bad Fajr",
+    "fajrMarked": "Tillagd bland dina Fajr-stjärnor"
+  },
+  "sounds": {
+    "title": "Larmljud",
+    "preview": "Spela",
+    "stop": "Stoppa",
+    "selected": "Vald",
+    "note": "I Expo Go använder notiser iPhones standardljud. Ditt valda ljud spelas när FAJR är öppen och på larmskärmen. I en framtida egen app blir det även notisljudet (iPhone tillåter högst 30 sekunder).",
+    "deep-wake": "Deep Wake",
+    "gentle-rise": "Gentle Rise",
+    "strong-alarm": "Strong Alarm",
+    "classic": "Classic",
+    "fajr-bell": "Fajr Bell"
+  },
+  "settings": {
+    "title": "Inställningar",
+    "language": "Språk",
+    "english": "English",
+    "arabic": "العربية",
+    "swedish": "Svenska",
+    "about": "Så väcker FAJR dig",
+    "aboutBody": "FAJR schemalägger påminnelser från din starttid till din sluttid. Larmen startar bara när du trycker Starta Fajr-larm.",
+    "limitsTitle": "Begränsningar i den här versionen",
+    "limitsBody": "Notiser följer ljudlöst läge och Fokus, spelar sitt ljud en gång och är inte likvärdiga med Klocka-appens larm. Ett riktigt systemlarm kräver Apples AlarmKit och en egen app.",
+    "back": "Tillbaka"
+  },
+  "notification": {
+    "title": "Dags för Fajr",
+    "body": "Fajr-larm {time}. Tryck för att öppna, eller håll in för Snooza och Jag är vaken.",
+    "actionSnooze": "Snooza",
+    "actionAwake": "Jag är vaken"
+  },
+  "nav": {
+    "adhan": "Bönetider",
+    "fajr": "Fajr"
+  },
+  "prayers": {
+    "fajr": "Fajr",
+    "sunrise": "Soluppgång",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Isha"
+  },
+  "months": {
+    "1": "januari",
+    "2": "februari",
+    "3": "mars",
+    "4": "april",
+    "5": "maj",
+    "6": "juni",
+    "7": "juli",
+    "8": "augusti",
+    "9": "september",
+    "10": "oktober",
+    "11": "november",
+    "12": "december"
+  },
+  "weekdaysShort": {
+    "0": "sön",
+    "1": "mån",
+    "2": "tis",
+    "3": "ons",
+    "4": "tor",
+    "5": "fre",
+    "6": "lör"
+  },
+  "adhan": {
+    "title": "Bönetider",
+    "subtitle": "Dina fem böner, i rätt tid.",
+    "next": "Nästa bön",
+    "inHours": "om {h} h {m} min",
+    "inMinutes": "om {m} min",
+    "chooseLocation": "Välj var du bor",
+    "chooseLocationBody": "I Sverige används Islamiska förbundets tabeller. I andra länder används Aladhan.",
+    "locationButton": "Välj stad",
+    "change": "Ändra",
+    "sourceSweden": "Islamiska förbundet",
+    "sourceWorld": "Aladhan",
+    "loading": "Hämtar bönetider…",
+    "loadError": "Kunde inte hämta bönetider: {error}",
+    "retry": "Försök igen",
+    "enableTitle": "Slå på påminnelser",
+    "enableBody": "En webbplats kan bara spela adhan och visa notiser medan sidan är öppen. Låt den här fliken vara öppen.",
+    "enableButton": "Tillåt notiser och ljud",
+    "enabled": "Påminnelser är på medan sidan är öppen.",
+    "blocked": "Notiser är blockerade i webbläsaren. Adhan spelas ändå medan sidan är öppen.",
+    "reminders": "Påminnelser och adhan",
+    "today": "I dag",
+    "markHint": "Tryck på en bön när du har bett den.",
+    "week": "Den här veckan",
+    "todayCount": "{count} av 5 bedda i dag",
+    "streak": {
+      "one": "{count} dag i rad med alla fem",
+      "other": "{count} dagar i rad med alla fem"
+    },
+    "before": "{m} min före",
+    "after": "{m} min efter",
+    "atTime": "Adhan",
+    "notifyBefore": "{prayer} om {m} minuter",
+    "notifyAt": "Det är dags för {prayer}",
+    "notifyAfter": "{prayer} var för {m} minuter sedan. Har du bett?",
+    "playing": "Adhan spelas",
+    "stop": "Stoppa adhan"
+  },
+  "reminders": {
+    "title": "Påminnelser och adhan",
+    "adhan": "Adhan",
+    "fajrAdhan": "Adhan för Fajr",
+    "preview": "Spela",
+    "stop": "Stoppa",
+    "atTime": "Adhan vid bönetiden",
+    "before": "Påminnelse före",
+    "after": "Påminnelse efter",
+    "off": "Av",
+    "minutes": "{count} min",
+    "note": "Adhan-inspelningarna spelas från aladhan.com, så första uppspelningen kräver internet."
+  },
+  "location": {
+    "title": "Var bor du?",
+    "sweden": "Sverige",
+    "world": "Annat land",
+    "search": "Sök stad",
+    "swedenNote": "Tider från Islamiska förbundet (islamiskaforbundet.se).",
+    "city": "Stad",
+    "country": "Land",
+    "method": "Beräkningsmetod",
+    "save": "Spara",
+    "worldNote": "Tider från Aladhan (aladhan.com).",
+    "checking": "Kontrollerar…",
+    "notFound": "Hittade inga bönetider för staden. Skriv namnet på engelska, t.ex. London, United Kingdom.",
+    "noCities": "Kunde inte hämta listan över svenska städer."
+  },
+  "fajrPage": {
+    "source": "Fajr-tider",
+    "manual": "Skriv in själv",
+    "fromCity": "Från min stad",
+    "fromCityNote": "Fajr till soluppgång i {city}, nya tider varje morgon.",
+    "noCity": "Välj din stad först.",
+    "chooseCity": "Välj stad",
+    "stars": "Fajr-stjärnor",
+    "starsMonth": {
+      "one": "{count} stjärna i {month}",
+      "other": "{count} stjärnor i {month}"
+    },
+    "streak": {
+      "one": "{count} morgon i rad",
+      "other": "{count} morgnar i rad"
+    },
+    "best": "Bästa: {count}",
+    "markToday": "Jag bad Fajr i dag",
+    "markedToday": "Dagens Fajr är markerad",
+    "webNote": "På webbplatsen ringer larmet bara medan sidan är öppen. Låt fliken vara öppen, och skärmen på, under natten."
+  }
+}

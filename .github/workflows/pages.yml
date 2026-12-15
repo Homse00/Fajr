@@ -1,0 +1,67 @@
+name: Bygg och publicera webbplatsen
+
+# Körs vid varje push till appens gren, den 1:a och 15:e varje månad (nya bönetider
+# från Islamiska förbundet) och manuellt via fliken Actions.
+on:
+  push:
+    branches: [claude/project-thread-w4r9no, main]
+  schedule:
+    - cron: '0 3 1,15 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Kontrollera kod (typer, lint, tester)
+        run: npm run check
+
+      - name: Hämta bönetider för Sverige (denna + nästa månad)
+        if: github.event_name != 'push'
+        run: node scripts/fetch-se-times.mjs 2
+
+      - name: Spara nya tider i repot
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/se
+          git diff --cached --quiet || (git commit -m "Uppdatera bönetider från Islamiska förbundet" && git push)
+
+      - name: Bygg webbplatsen
+        run: |
+          npx expo export --platform web
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

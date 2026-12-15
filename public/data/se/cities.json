@@ -1,0 +1,450 @@
+{
+ "source": "https://www.islamiskaforbundet.se/bonetider/",
+ "updated": "2026-12-15T16:06:24.616Z",
+ "cities": [
+  {
+   "name": "Stockholm",
+   "slug": "stockholm"
+  },
+  {
+   "name": "Alingsås",
+   "slug": "alingsas"
+  },
+  {
+   "name": "Avesta",
+   "slug": "avesta"
+  },
+  {
+   "name": "Bengtsfors",
+   "slug": "bengtsfors"
+  },
+  {
+   "name": "Boden",
+   "slug": "boden"
+  },
+  {
+   "name": "Bollnäs",
+   "slug": "bollnas"
+  },
+  {
+   "name": "Borlänge",
+   "slug": "borlange"
+  },
+  {
+   "name": "Borås",
+   "slug": "boras"
+  },
+  {
+   "name": "Eksjö",
+   "slug": "eksjo"
+  },
+  {
+   "name": "Enköping",
+   "slug": "enkoping"
+  },
+  {
+   "name": "Eskilstuna",
+   "slug": "eskilstuna"
+  },
+  {
+   "name": "Eslöv",
+   "slug": "eslov"
+  },
+  {
+   "name": "Fagersta",
+   "slug": "fagersta"
+  },
+  {
+   "name": "Falkenberg",
+   "slug": "falkenberg"
+  },
+  {
+   "name": "Falköping",
+   "slug": "falkoping"
+  },
+  {
+   "name": "Flen",
+   "slug": "flen"
+  },
+  {
+   "name": "Filipstad",
+   "slug": "filipstad"
+  },
+  {
+   "name": "Gislaved",
+   "slug": "gislaved"
+  },
+  {
+   "name": "Gnosjö",
+   "slug": "gnosjo"
+  },
+  {
+   "name": "Gällivare",
+   "slug": "gallivare"
+  },
+  {
+   "name": "Gävle",
+   "slug": "gavle"
+  },
+  {
+   "name": "Göteborg",
+   "slug": "goteborg"
+  },
+  {
+   "name": "Halmstad",
+   "slug": "halmstad"
+  },
+  {
+   "name": "Haparanda",
+   "slug": "haparanda"
+  },
+  {
+   "name": "Hedemora",
+   "slug": "hedemora"
+  },
+  {
+   "name": "Helsingborg",
+   "slug": "helsingborg"
+  },
+  {
+   "name": "Hudiksvall",
+   "slug": "hudiksvall"
+  },
+  {
+   "name": "Hultsfred",
+   "slug": "hultsfred"
+  },
+  {
+   "name": "Härnösand",
+   "slug": "harnosand"
+  },
+  {
+   "name": "Hässleholm",
+   "slug": "hassleholm"
+  },
+  {
+   "name": "Högsby",
+   "slug": "hogsby"
+  },
+  {
+   "name": "Hörby",
+   "slug": "horby"
+  },
+  {
+   "name": "Jokkmokk",
+   "slug": "jokkmokk"
+  },
+  {
+   "name": "Jönköping",
+   "slug": "jonkoping"
+  },
+  {
+   "name": "Kalmar",
+   "slug": "kalmar"
+  },
+  {
+   "name": "Kalrshamn",
+   "slug": "kalrshamn"
+  },
+  {
+   "name": "Karlskoga",
+   "slug": "karlskoga"
+  },
+  {
+   "name": "Karlskrona",
+   "slug": "karlskrona"
+  },
+  {
+   "name": "Karlstad",
+   "slug": "karlstad"
+  },
+  {
+   "name": "Katrineholm",
+   "slug": "katrineholm"
+  },
+  {
+   "name": "Kiruna",
+   "slug": "kiruna"
+  },
+  {
+   "name": "Kristianstad",
+   "slug": "kristianstad"
+  },
+  {
+   "name": "Kristinehamn",
+   "slug": "kristinehamn"
+  },
+  {
+   "name": "Köping",
+   "slug": "koping"
+  },
+  {
+   "name": "Laholm",
+   "slug": "laholm"
+  },
+  {
+   "name": "Landskrona",
+   "slug": "landskrona"
+  },
+  {
+   "name": "Lessebo",
+   "slug": "lessebo"
+  },
+  {
+   "name": "Lidköping",
+   "slug": "lidkoping"
+  },
+  {
+   "name": "Linköping",
+   "slug": "linkoping"
+  },
+  {
+   "name": "Ludvika",
+   "slug": "ludvika"
+  },
+  {
+   "name": "Luleå",
+   "slug": "lulea"
+  },
+  {
+   "name": "Lund",
+   "slug": "lund"
+  },
+  {
+   "name": "Lysekil",
+   "slug": "lysekil"
+  },
+  {
+   "name": "Malmö",
+   "slug": "malmo"
+  },
+  {
+   "name": "Mariestad",
+   "slug": "mariestad"
+  },
+  {
+   "name": "Mellerud",
+   "slug": "mellerud"
+  },
+  {
+   "name": "Mjölby",
+   "slug": "mjolby"
+  },
+  {
+   "name": "Mora",
+   "slug": "mora"
+  },
+  {
+   "name": "Munkedal",
+   "slug": "munkedal"
+  },
+  {
+   "name": "Mönsterås",
+   "slug": "monsteras"
+  },
+  {
+   "name": "Märsta",
+   "slug": "marsta"
+  },
+  {
+   "name": "Norrköping",
+   "slug": "norrkoping"
+  },
+  {
+   "name": "Norrtälje",
+   "slug": "norrtalje"
+  },
+  {
+   "name": "Nybro",
+   "slug": "nybro"
+  },
+  {
+   "name": "Nyköping",
+   "slug": "nykoping"
+  },
+  {
+   "name": "Nynäshamn",
+   "slug": "nynashamn"
+  },
+  {
+   "name": "Nässjö",
+   "slug": "nassjo"
+  },
+  {
+   "name": "Oskarshamn",
+   "slug": "oskarshamn"
+  },
+  {
+   "name": "Oxelösund",
+   "slug": "oxelosund"
+  },
+  {
+   "name": "Pajala",
+   "slug": "pajala"
+  },
+  {
+   "name": "Perstorp",
+   "slug": "perstorp"
+  },
+  {
+   "name": "Piteå",
+   "slug": "pitea"
+  },
+  {
+   "name": "Ronneby",
+   "slug": "ronneby"
+  },
+  {
+   "name": "Sala",
+   "slug": "sala"
+  },
+  {
+   "name": "Simrishamn",
+   "slug": "simrishamn"
+  },
+  {
+   "name": "Skara",
+   "slug": "skara"
+  },
+  {
+   "name": "Skellefteå",
+   "slug": "skelleftea"
+  },
+  {
+   "name": "Skövde",
+   "slug": "skovde"
+  },
+  {
+   "name": "Sollefteå",
+   "slug": "solleftea"
+  },
+  {
+   "name": "Strängnäs",
+   "slug": "strangnas"
+  },
+  {
+   "name": "Sundsvall",
+   "slug": "sundsvall"
+  },
+  {
+   "name": "Säffle",
+   "slug": "saffle"
+  },
+  {
+   "name": "Sävsjö",
+   "slug": "savsjo"
+  },
+  {
+   "name": "Söderhamn",
+   "slug": "soderhamn"
+  },
+  {
+   "name": "Södertälje",
+   "slug": "sodertalje"
+  },
+  {
+   "name": "Sölvesborg",
+   "slug": "solvesborg"
+  },
+  {
+   "name": "Tierp",
+   "slug": "tierp"
+  },
+  {
+   "name": "Torsby",
+   "slug": "torsby"
+  },
+  {
+   "name": "Tranemo",
+   "slug": "tranemo"
+  },
+  {
+   "name": "Tranås",
+   "slug": "tranas"
+  },
+  {
+   "name": "Trelleborg",
+   "slug": "trelleborg"
+  },
+  {
+   "name": "Trollhättan",
+   "slug": "trollhattan"
+  },
+  {
+   "name": "Uddevalla",
+   "slug": "uddevalla"
+  },
+  {
+   "name": "Ulricehamn",
+   "slug": "ulricehamn"
+  },
+  {
+   "name": "Umeå",
+   "slug": "umea"
+  },
+  {
+   "name": "Uppsala",
+   "slug": "uppsala"
+  },
+  {
+   "name": "Varberg",
+   "slug": "varberg"
+  },
+  {
+   "name": "Vetlanda",
+   "slug": "vetlanda"
+  },
+  {
+   "name": "Vimmerby",
+   "slug": "vimmerby"
+  },
+  {
+   "name": "Visby",
+   "slug": "visby"
+  },
+  {
+   "name": "Vänersborg",
+   "slug": "vanersborg"
+  },
+  {
+   "name": "Värnamo",
+   "slug": "varnamo"
+  },
+  {
+   "name": "Västervik",
+   "slug": "vastervik"
+  },
+  {
+   "name": "Västerås",
+   "slug": "vasteras"
+  },
+  {
+   "name": "Växjö",
+   "slug": "vaxjo"
+  },
+  {
+   "name": "Ystad",
+   "slug": "ystad"
+  },
+  {
+   "name": "Åmål",
+   "slug": "amal"
+  },
+  {
+   "name": "Ängelholm",
+   "slug": "angelholm"
+  },
+  {
+   "name": "Örebro",
+   "slug": "orebro"
+  },
+  {
+   "name": "Örnsköldsvik",
+   "slug": "ornskoldsvik"
+  },
+  {
+   "name": "Östersund",
+   "slug": "ostersund"
+  }
+ ]
+}

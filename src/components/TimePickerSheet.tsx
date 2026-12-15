@@ -7,6 +7,7 @@ import { useFajr } from '@/features/session/FajrProvider';
 import { formatClock, parseTime } from '@/utils/time';
 import { Button } from './Buttons';
 import { T } from './T';
+import { WebTimeInput } from './WebTimeInput';
 
 /** Bladet där man väljer klockslag (24-timmarsformat). */
 export function TimePickerSheet({
@@ -34,6 +35,21 @@ export function TimePickerSheet({
   useEffect(() => {
     if (visible) setDraft(toDate(value));
   }, [visible, value]);
+
+  if (Platform.OS === 'web') {
+    return (
+      <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
+        <Pressable style={styles.scrim} onPress={onCancel} accessibilityLabel={t('settings.back')} />
+        <View style={[styles.sheet, styles.webSheet]}>
+          <T variant="label" align="center">
+            {title}
+          </T>
+          <WebTimeInput value={formatClock(draft)} onChange={(v) => setDraft(toDate(v))} />
+          <Button title={t('done.button')} onPress={() => onDone(formatClock(draft))} large />
+        </View>
+      </Modal>
+    );
+  }
 
   if (Platform.OS === 'android') {
     // Android visar en egen dialog.
@@ -84,4 +100,5 @@ const styles = StyleSheet.create({
     gap: space.m,
   },
   picker: { alignSelf: 'stretch', height: 216 },
+  webSheet: { width: '100%', maxWidth: 560, alignSelf: 'center' },
 });

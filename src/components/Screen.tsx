@@ -35,5 +35,14 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   safe: { flex: 1 },
   fill: { flex: 1 },
-  content: { paddingHorizontal: space.xl, paddingTop: space.l, paddingBottom: space.xxl, gap: space.l },
+  // På webben hålls innehållet i en smal kolumn, som på en telefon.
+  content: {
+    paddingHorizontal: space.xl,
+    paddingTop: space.l,
+    paddingBottom: space.xxl,
+    gap: space.l,
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center',
+  },
 });
