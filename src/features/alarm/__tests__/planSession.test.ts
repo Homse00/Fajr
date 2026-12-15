@@ -88,4 +88,13 @@ describe('planSession with per-day windows (times from a city)', () => {
     const s = planSession({ ...base, mode: 'today', now: new Date(2026, 11, 16, 9, 0), windowFor });
     expect(s.days).toHaveLength(0);
   });
+
+  it('does not crash when the end time is before the start time', () => {
+    // Händer medan man ändrar tiderna för hand, t.ex. slut 03:00 och start 04:20.
+    const now = new Date(2026, 11, 14, 22, 0);
+    expect(() => resolveFirstDate('04:20', '03:00', 5, now)).not.toThrow();
+    expect(resolveFirstDate('04:20', '03:00', 5, now)).toEqual(new Date(2026, 11, 15));
+    const bad = () => ({ start: '08:00', end: '06:00' });
+    expect(planSession({ ...base, mode: 'today', now, windowFor: bad }).days).toHaveLength(0);
+  });
 });

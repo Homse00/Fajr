@@ -1,7 +1,20 @@
 import { SCHEDULE_BUDGET, WEEK_LENGTH_DAYS } from '@/constants/limits';
 import type { AlarmSession, SessionDay, SessionMode, SoundId, TimeString } from '@/types';
 import { addDays, dayKeyOf, startOfDay } from '@/utils/time';
-import { generateAlarmTimes, upcomingAlarms } from './generateAlarmTimes';
+import { AlarmRangeError, generateAlarmTimes, upcomingAlarms } from './generateAlarmTimes';
+
+/**
+ * Kommande larm för ett fönster, eller inga alls om fönstret är ogiltigt
+ * (t.ex. slut före start medan användaren håller på att ändra tiderna).
+ */
+function alarmsFor(start: TimeString, end: TimeString, intervalMinutes: number, date: Date, now: Date): Date[] {
+  try {
+    return upcomingAlarms(generateAlarmTimes(start, end, intervalMinutes, date), now);
+  } catch (e) {
+    if (e instanceof AlarmRangeError) return [];
+    throw e;
+  }
+}
 
 /** Fajr-fönster för ett visst datum (t.ex. Fajr till soluppgång från en stads tabell). */
 export type WindowFor = (date: Date) => { start: TimeString; end: TimeString } | null;
@@ -31,7 +44,7 @@ export function resolveFirstDate(
 ): Date {
   const today = startOfDay(now);
   const w = windowFor ? windowFor(today) : { start, end };
-  const todays = w ? upcomingAlarms(generateAlarmTimes(w.start, w.end, intervalMinutes, today), now) : [];
+  const todays = w ? alarmsFor(w.start, w.end, intervalMinutes, today, now) : [];
   return todays.length > 0 ? today : addDays(today, 1);
 }
 
@@ -46,9 +59,7 @@ export function planSession(input: PlanInput): AlarmSession {
     const date = addDays(first, i);
     const w = windowFor ? windowFor(date) : { start, end };
     if (!w) continue;
-    const alarms = upcomingAlarms(generateAlarmTimes(w.start, w.end, intervalMinutes, date), now).map((d) =>
-      d.getTime(),
-    );
+    const alarms = alarmsFor(w.start, w.end, intervalMinutes, date, now).map((d) => d.getTime());
     if (alarms.length === 0) continue;
     days.push({ dayKey: dayKeyOf(date), status: 'upcoming', alarms });
   }
