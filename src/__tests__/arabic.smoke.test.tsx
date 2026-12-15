@@ -2,7 +2,7 @@
  * Röktest: startar hela appen (Expo Router + FajrProvider) med expo-notifications ersatt av
  * en minnesimplementation. Klockan är låst till 14 dec 2026 kl. 22:00.
  */
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, screen } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 const scheduled: { identifier: string; content: { data: unknown }; trigger: { date: Date } }[] = [];
 const receivedListeners: ((n: unknown) => void)[] = [];
