@@ -32,7 +32,6 @@ export default function SettingsScreen() {
           options={[
             { value: 'en', label: t('settings.english') },
             { value: 'ar', label: t('settings.arabic') },
-            { value: 'sv', label: t('settings.swedish') },
           ]}
         />
       </View>

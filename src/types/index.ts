@@ -1,7 +1,7 @@
 /** Klockslag i formatet "HH:MM" (24-timmars). */
 export type TimeString = string;
 
-export type Language = 'en' | 'ar' | 'sv';
+export type Language = 'en' | 'ar';
 
 export type SoundId = 'deep-wake' | 'gentle-rise' | 'strong-alarm' | 'classic' | 'fajr-bell';
 

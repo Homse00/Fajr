@@ -111,9 +111,9 @@ export function countryName(code: string | undefined, fallback: string, language
   }
 }
 
-export function describeLocation(location: PrayerLocation, language = 'sv'): string {
+export function describeLocation(location: PrayerLocation, language = 'en'): string {
   return location.kind === 'sweden'
-    ? `${location.cityName}, ${countryName('SE', 'Sverige', language)}`
+    ? `${location.cityName}, ${countryName('SE', 'Sweden', language)}`
     : `${location.city}, ${countryName(location.countryCode, location.country, language)}`;
 }
 

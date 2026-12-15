@@ -10,6 +10,7 @@ import { PageSwitch } from '@/components/PageSwitch';
 import { Screen } from '@/components/Screen';
 import { Segmented } from '@/components/Segmented';
 import { StarCalendar } from '@/components/StarCalendar';
+import { SourcesCard } from '@/components/SourcesNotice';
 import { T } from '@/components/T';
 import { TimeCard } from '@/components/TimeCard';
 import { TimePickerSheet } from '@/components/TimePickerSheet';
@@ -230,6 +231,8 @@ export default function FajrScreen() {
           </T>
         </View>
       </Card>
+
+      {fromCity && <SourcesCard />}
 
       <TimePickerSheet
         visible={editing !== null}

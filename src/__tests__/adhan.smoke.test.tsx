@@ -87,6 +87,11 @@ beforeEach(async () => {
 it('asks for a city when none is chosen', async () => {
   renderRouter(routes, { initialUrl: '/adhan' });
   expect(await screen.findByText('Choose where you live')).toBeTruthy();
+  // Första gången visas en ruta om varifrån tiderna kommer; källorna står också kvar på sidan.
+  expect(await screen.findByText('Prayer times in Sweden come from Islamiska förbundet. For all other countries they come from Aladhan.')).toBeTruthy();
+  expect(screen.getAllByText('Sweden: Islamiska förbundet').length).toBe(2);
+  fireEvent.press(screen.getByText('OK'));
+  await waitFor(() => expect(screen.getAllByText('Sweden: Islamiska förbundet').length).toBe(1));
 });
 
 it('shows today\'s five prayers and marks one as prayed', async () => {

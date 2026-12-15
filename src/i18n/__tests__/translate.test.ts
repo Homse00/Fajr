@@ -1,6 +1,5 @@
 import ar from '../ar.json';
 import en from '../en.json';
-import sv from '../sv.json';
 import { translate } from '../translate';
 
 function keys(obj: object, prefix = ''): string[] {
@@ -10,9 +9,8 @@ function keys(obj: object, prefix = ''): string[] {
 }
 
 describe('translations', () => {
-  it('Arabic and Swedish have every English key', () => {
+  it('Arabic has every English key', () => {
     expect(keys(ar).sort()).toEqual(keys(en).sort());
-    expect(keys(sv).sort()).toEqual(keys(en).sort());
   });
 
   it('interpolates and pluralises', () => {

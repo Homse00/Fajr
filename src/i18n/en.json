@@ -92,8 +92,7 @@
     "aboutBody": "FAJR schedules local notifications from your start time to your end time. Nothing is calculated and nothing leaves your phone. Alarms only start when you press Start Fajr alarms.",
     "limitsTitle": "Limits in this version",
     "limitsBody": "Notifications follow silent mode and Focus, play their sound once, and are not equal to the Clock app's alarms. A true system alarm needs Apple's AlarmKit and a standalone build of the app.",
-    "back": "Back",
-    "swedish": "Svenska"
+    "back": "Back"
   },
   "notification": {
     "title": "Time for Fajr",
@@ -228,5 +227,12 @@
     "markToday": "I prayed Fajr today",
     "markedToday": "Fajr today is marked",
     "webNote": "On the website the alarm only rings while this page is open. Keep the tab open, and the screen on, overnight."
+  },
+  "sources": {
+    "title": "Where the prayer times come from",
+    "body": "Prayer times in Sweden come from Islamiska förbundet. For all other countries they come from Aladhan.",
+    "sweden": "Sweden: Islamiska förbundet",
+    "world": "Other countries: Aladhan",
+    "ok": "OK"
   }
 }

@@ -382,7 +382,7 @@ src/
     prayerTimes/  Islamiska förbundet (JSON) och Aladhan API
     notify/       Webbnotiser och schemaläggning av påminnelser
   storage/        AsyncStorage: inställningar, session, historik
-  i18n/           en.json, ar.json, sv.json, översättning och RTL
+  i18n/           en.json, ar.json, översättning och RTL
   constants/      Tema, ljud, gränser, standardvärden
   types/          Gemensamma typer
   utils/          Tid och klocka

@@ -7,10 +7,13 @@ const KEY = 'fajr.settings.v1';
 /** Sparade inställningar. Att de sparas betyder aldrig att larm aktiveras automatiskt. */
 export async function loadSettings(): Promise<AlarmSettings> {
   const stored = await readJson<Partial<AlarmSettings>>(KEY);
-  return { ...DEFAULT_SETTINGS, language: deviceLanguage(), ...(stored ?? {}) };
+  const settings = { ...DEFAULT_SETTINGS, language: deviceLanguage(), ...(stored ?? {}) };
+  // Svenska fanns tidigare som språk. Den som valde det får engelska.
+  if (settings.language !== 'en' && settings.language !== 'ar') settings.language = 'en';
+  return settings;
 }
 
-/** Enhetens språk första gången: svenska, arabiska eller annars engelska. */
+/** Enhetens språk första gången: arabiska, annars engelska. */
 export function deviceLanguage(): Language {
   let locale = 'en';
   try {
@@ -19,7 +22,6 @@ export function deviceLanguage(): Language {
   } catch {
     // Standard: engelska.
   }
-  if (locale.startsWith('sv')) return 'sv';
   if (locale.startsWith('ar')) return 'ar';
   return 'en';
 }

@@ -6,6 +6,7 @@ import { Card } from '@/components/Card';
 import { CheckCircle } from '@/components/CheckCircle';
 import { PageSwitch } from '@/components/PageSwitch';
 import { Screen } from '@/components/Screen';
+import { SourcesCard, SourcesPopup } from '@/components/SourcesNotice';
 import { T } from '@/components/T';
 import { PRAYERS } from '@/constants/adhans';
 import { colors, radius, space } from '@/constants/theme';
@@ -195,6 +196,8 @@ export default function AdhanScreen() {
       </Card>
 
       <Button kind="secondary" title={t('adhan.reminders')} onPress={() => router.push('/reminders')} />
+      <SourcesCard />
+      <SourcesPopup />
     </Screen>
   );
 }
