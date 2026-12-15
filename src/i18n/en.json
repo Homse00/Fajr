@@ -197,10 +197,16 @@
     "country": "Country",
     "method": "Calculation method",
     "save": "Save",
-    "worldNote": "Times from Aladhan (aladhan.com).",
+    "worldNote": "Times from Aladhan (aladhan.com). City list from GeoNames (geonames.org).",
     "checking": "Checking…",
-    "notFound": "No prayer times found for that city. Check the spelling, in English, e.g. London, United Kingdom.",
-    "noCities": "Could not load the list of Swedish cities."
+    "notFound": "Could not load prayer times for {city}. Check your connection and try again.",
+    "noCities": "Could not load the list of Swedish cities.",
+    "searchCountry": "Search country",
+    "allCountries": "All countries",
+    "methodAuto": "Automatic for the region",
+    "methodChange": "Change",
+    "noCountries": "Could not load the list of countries. Check your connection.",
+    "cityCount": "{count} cities"
   },
   "fajrPage": {
     "source": "Fajr times",

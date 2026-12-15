@@ -26,6 +26,9 @@ export function adhanById(id: string): Adhan {
 }
 
 /** Aladhans beräkningsmetoder som passar de flesta (id enligt API:et). */
+/** Låt Aladhan välja metod efter platsen (t.ex. Diyanet i Turkiet, Umm Al-Qura i Saudiarabien). */
+export const AUTO_METHOD = -1;
+
 export const ALADHAN_METHODS: readonly { id: number; name: string }[] = [
   { id: 3, name: 'Muslim World League' },
   { id: 2, name: 'ISNA (North America)' },

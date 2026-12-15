@@ -72,7 +72,18 @@ export interface PrayerDay {
  */
 export type PrayerLocation =
   | { kind: 'sweden'; citySlug: string; cityName: string }
-  | { kind: 'world'; city: string; country: string; method: number };
+  | {
+      kind: 'world';
+      city: string;
+      /** Landets namn på engelska (det Aladhan förstår). */
+      country: string;
+      /** ISO-landskod, t.ex. TR. Saknas för platser som skrevs in för hand i en äldre version. */
+      countryCode?: string;
+      lat?: number;
+      lon?: number;
+      /** Aladhans beräkningsmetod, eller AUTO_METHOD (-1) för att låta Aladhan välja efter plats. */
+      method: number;
+    };
 
 export interface PrayerReminder {
   /** Påminnelse vid själva bönetiden (spelar vald adhan). */

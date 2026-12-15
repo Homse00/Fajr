@@ -207,10 +207,16 @@
     "country": "الدولة",
     "method": "طريقة الحساب",
     "save": "حفظ",
-    "worldNote": "المواقيت من Aladhan (aladhan.com).",
+    "worldNote": "المواقيت من Aladhan (aladhan.com). قائمة المدن من GeoNames (geonames.org).",
     "checking": "جارٍ التحقق…",
-    "notFound": "لم نجد مواقيت لهذه المدينة. اكتب الاسم بالإنجليزية، مثل London, United Kingdom.",
-    "noCities": "تعذّر تحميل قائمة المدن السويدية."
+    "notFound": "تعذّر تحميل مواقيت الصلاة لـ {city}. تحقّق من اتصالك وحاول مرة أخرى.",
+    "noCities": "تعذّر تحميل قائمة المدن السويدية.",
+    "searchCountry": "ابحث عن دولة",
+    "allCountries": "كل الدول",
+    "methodAuto": "تلقائي حسب المنطقة",
+    "methodChange": "تغيير",
+    "noCountries": "تعذّر تحميل قائمة الدول. تحقّق من اتصالك.",
+    "cityCount": "{count} مدينة"
   },
   "fajrPage": {
     "source": "مواقيت الفجر",

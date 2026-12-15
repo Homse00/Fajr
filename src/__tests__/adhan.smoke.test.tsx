@@ -2,7 +2,7 @@
  * Röktest för Adhan-sidan: sparad plats (Stockholm via Aladhan), fetch ersatt med riktig
  * Aladhan-data för december 2026. Klockan är låst till 14 dec 2026 kl. 12:00.
  */
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 const scheduled: { identifier: string; content: { data: unknown }; trigger: { date: Date } }[] = [];
 const receivedListeners: ((n: unknown) => void)[] = [];
@@ -69,8 +69,13 @@ const fixture = require('@/services/prayerTimes/__tests__/aladhan-stockholm-2026
 const { clock } = require('@/utils/clock');
 
 const fetchMock = jest.fn(async (url: string) => {
-  if (!url.includes('calendarByCity/2026/12')) return { ok: false, status: 404, json: async () => ({}) };
-  return { ok: true, status: 200, json: async () => fixture };
+  const ok = (body: unknown) => ({ ok: true, status: 200, json: async () => body });
+  if (url.includes('/data/world/countries.json'))
+    return ok({ countries: [{ code: 'GB', name: 'United Kingdom' }, { code: 'TR', name: 'Türkiye' }] });
+  if (url.includes('/data/world/TR.json')) return ok({ cities: [['Ankara', 39.9199, 32.8543], ['Istanbul', 41.0138, 28.9497]] });
+  if (url.includes('/data/se/cities.json')) return ok({ cities: [{ name: 'Stockholm', slug: 'stockholm' }] });
+  if (url.includes('/2026/12')) return ok(fixture);
+  return { ok: false, status: 404, json: async () => ({}) };
 });
 
 beforeEach(async () => {
@@ -99,4 +104,23 @@ it('shows today\'s five prayers and marks one as prayed', async () => {
   expect(screen.getByText('0 of 5 prayed today')).toBeTruthy();
   fireEvent.press(screen.getAllByRole('checkbox')[0]!);
   expect(await screen.findByText('1 of 5 prayed today')).toBeTruthy();
+});
+
+it('picks a country and a city from lists instead of typing', async () => {
+  renderRouter(routes, { initialUrl: '/location' });
+  fireEvent.press(await screen.findByText('Other country'));
+  fireEvent.changeText(await screen.findByPlaceholderText('Search country'), 'tür');
+  expect(screen.queryByText('United Kingdom')).toBeNull();
+  fireEvent.press(await screen.findByText('Türkiye'));
+  expect(await screen.findByText('Automatic for the region')).toBeTruthy();
+  fireEvent.press(await screen.findByText('Istanbul'));
+  await waitFor(() =>
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://api.aladhan.com/v1/calendar/2026/12?latitude=41.0138&longitude=28.9497',
+    ),
+  );
+  await waitFor(async () => {
+    const saved = JSON.parse((await AsyncStorage.getItem('fajr.adhan.v1')) ?? '{}');
+    expect(saved.location).toMatchObject({ kind: 'world', city: 'Istanbul', countryCode: 'TR', method: -1 });
+  });
 });

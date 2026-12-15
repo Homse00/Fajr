@@ -197,10 +197,16 @@
     "country": "Land",
     "method": "Beräkningsmetod",
     "save": "Spara",
-    "worldNote": "Tider från Aladhan (aladhan.com).",
+    "worldNote": "Tider från Aladhan (aladhan.com). Stadslistan kommer från GeoNames (geonames.org).",
     "checking": "Kontrollerar…",
-    "notFound": "Hittade inga bönetider för staden. Skriv namnet på engelska, t.ex. London, United Kingdom.",
-    "noCities": "Kunde inte hämta listan över svenska städer."
+    "notFound": "Kunde inte hämta bönetider för {city}. Kontrollera internetanslutningen och försök igen.",
+    "noCities": "Kunde inte hämta listan över svenska städer.",
+    "searchCountry": "Sök land",
+    "allCountries": "Alla länder",
+    "methodAuto": "Automatisk efter område",
+    "methodChange": "Ändra",
+    "noCountries": "Kunde inte hämta listan över länder. Kontrollera internetanslutningen.",
+    "cityCount": "{count} städer"
   },
   "fajrPage": {
     "source": "Fajr-tider",

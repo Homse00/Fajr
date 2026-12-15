@@ -1,9 +1,9 @@
-import { Stack } from "expo-router";
-import React from "react";
-import { SafeAreaProvider } from "react-native-safe-area-context";
-import { colors } from "@/constants/theme";
-import { PrayerProvider } from "@/features/prayer/PrayerProvider";
-import { FajrProvider } from "@/features/session/FajrProvider";
+import { Stack } from 'expo-router';
+import React from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { colors } from '@/constants/theme';
+import { PrayerProvider } from '@/features/prayer/PrayerProvider';
+import { FajrProvider } from '@/features/session/FajrProvider';
 
 export default function RootLayout() {
   return (
@@ -14,7 +14,7 @@ export default function RootLayout() {
             screenOptions={{
               headerShown: false,
               contentStyle: { backgroundColor: colors.night },
-              animation: "fade",
+              animation: 'fade',
             }}
           >
             <Stack.Screen name="index" />
@@ -24,38 +24,38 @@ export default function RootLayout() {
             <Stack.Screen
               name="ringing"
               options={{
-                presentation: "fullScreenModal",
+                presentation: 'fullScreenModal',
                 gestureEnabled: false,
-                animation: "fade",
+                animation: 'fade',
               }}
             />
             <Stack.Screen name="done" options={{ gestureEnabled: false }} />
             <Stack.Screen
               name="sounds"
               options={{
-                presentation: "modal",
-                animation: "slide_from_bottom",
+                presentation: 'modal',
+                animation: 'slide_from_bottom',
               }}
             />
             <Stack.Screen
               name="settings"
               options={{
-                presentation: "modal",
-                animation: "slide_from_bottom",
+                presentation: 'modal',
+                animation: 'slide_from_bottom',
               }}
             />
             <Stack.Screen
               name="reminders"
               options={{
-                presentation: "modal",
-                animation: "slide_from_bottom",
+                presentation: 'modal',
+                animation: 'slide_from_bottom',
               }}
             />
             <Stack.Screen
               name="location"
               options={{
-                presentation: "modal",
-                animation: "slide_from_bottom",
+                presentation: 'modal',
+                animation: 'slide_from_bottom',
               }}
             />
           </Stack>

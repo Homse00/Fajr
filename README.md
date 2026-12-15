@@ -47,7 +47,8 @@ Exempel: Asr är 13:25. Sätt "före" till 10 min och "efter" till 15 min. Då f
 ### Varifrån tiderna kommer
 
 - **Sverige**: [Islamiska förbundet](https://www.islamiskaforbundet.se/bonetider/), 111 städer. Deras sida kan inte läsas direkt från en webbläsare, så `scripts/fetch-se-times.mjs` hämtar tabellerna och sparar dem som JSON i `public/data/se/`. GitHub Actions kör skriptet den 1:a och 15:e varje månad. Tiderna tillhör Islamiska förbundet och visas med källa.
-- **Andra länder**: [Aladhan API](https://aladhan.com/prayer-times-api) (`calendarByCity`), gratis och utan nyckel. Du väljer beräkningsmetod (standard: Muslim World League).
+- **Andra länder**: [Aladhan API](https://aladhan.com/prayer-times-api), gratis och utan nyckel. Du skriver ingenting: välj land i en lista och sedan stad i en lista (med sökruta). Tiderna hämtas med stadens koordinater, och beräkningsmetoden väljs automatiskt efter området (t.ex. Diyanet i Turkiet) om du inte ändrar den.
+- **Stadslistan** för andra länder kommer från [GeoNames](https://www.geonames.org/) (CC BY 4.0) via npm-paketet `all-the-cities`. `node scripts/build-world-cities.mjs` bygger `public/data/world/` (245 länder, städer med minst 15 000 invånare). Listan ligger på webbplatsen och är samma för alla användare.
 
 Tiderna sparas i webbläsaren, så en hämtad månad fungerar även utan nät.
 

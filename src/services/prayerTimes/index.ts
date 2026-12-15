@@ -1,4 +1,5 @@
 import { Platform } from 'react-native';
+import { AUTO_METHOD } from '@/constants/adhans';
 import { readJson, writeJson } from '@/storage/keyValue';
 import type { PrayerDay, PrayerLocation } from '@/types';
 import { addDays, dayKeyOf } from '@/utils/time';
@@ -40,7 +41,9 @@ function monthKey(location: PrayerLocation, year: number, month: number): string
   const id =
     location.kind === 'sweden'
       ? `se:${location.citySlug}`
-      : `w:${location.city.toLowerCase()}:${location.country.toLowerCase()}:${location.method}`;
+      : location.lat !== undefined && location.lon !== undefined
+        ? `g:${location.lat},${location.lon}:${location.method}`
+        : `w:${location.city.toLowerCase()}:${location.country.toLowerCase()}:${location.method}`;
   return `fajr.times.v1:${id}:${year}-${String(month).padStart(2, '0')}`;
 }
 
@@ -51,8 +54,15 @@ async function fetchMonth(location: PrayerLocation, year: number, month: number)
     if (!res.ok) throw new Error(`Inga tider för ${location.cityName} ${year}-${mm} ännu`);
     return parseSwedenMonth(await res.json());
   }
-  const q = new URLSearchParams({ city: location.city, country: location.country, method: String(location.method) });
-  const res = await fetch(`https://api.aladhan.com/v1/calendarByCity/${year}/${month}?${q}`);
+  const hasCoords = location.lat !== undefined && location.lon !== undefined;
+  const q = new URLSearchParams(
+    hasCoords
+      ? { latitude: String(location.lat), longitude: String(location.lon) }
+      : { city: location.city, country: location.country },
+  );
+  if (location.method !== AUTO_METHOD) q.set('method', String(location.method));
+  const path = hasCoords ? 'calendar' : 'calendarByCity';
+  const res = await fetch(`https://api.aladhan.com/v1/${path}/${year}/${month}?${q}`);
   if (!res.ok) throw new Error(`Aladhan svarade ${res.status}`);
   return parseAladhanCalendar(await res.json());
 }
@@ -87,6 +97,39 @@ export async function getDays(location: PrayerLocation, from: Date, count: numbe
   return out;
 }
 
-export function describeLocation(location: PrayerLocation): string {
-  return location.kind === 'sweden' ? `${location.cityName}, Sverige` : `${location.city}, ${location.country}`;
+/** Landets namn på användarens språk, med engelska som reserv. */
+export function countryName(code: string | undefined, fallback: string, language: string): string {
+  if (!code) return fallback;
+  try {
+    const names = new Intl.DisplayNames([language], { type: 'region' });
+    return names.of(code) ?? fallback;
+  } catch {
+    return fallback; // Intl.DisplayNames saknas i vissa JavaScript-motorer
+  }
+}
+
+export function describeLocation(location: PrayerLocation, language = 'sv'): string {
+  return location.kind === 'sweden'
+    ? `${location.cityName}, ${countryName('SE', 'Sverige', language)}`
+    : `${location.city}, ${countryName(location.countryCode, location.country, language)}`;
+}
+
+export interface WorldCountry {
+  code: string;
+  name: string;
+}
+
+/** Städer som [namn, latitud, longitud]. */
+export type WorldCity = [string, number, number];
+
+export async function fetchCountries(): Promise<WorldCountry[]> {
+  const res = await fetch(`${dataBase()}/data/world/countries.json`);
+  if (!res.ok) throw new Error(String(res.status));
+  return ((await res.json()) as { countries: WorldCountry[] }).countries;
+}
+
+export async function fetchCountryCities(code: string): Promise<WorldCity[]> {
+  const res = await fetch(`${dataBase()}/data/world/${code}.json`);
+  if (!res.ok) throw new Error(String(res.status));
+  return ((await res.json()) as { cities: WorldCity[] }).cities;
 }

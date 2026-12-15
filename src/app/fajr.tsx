@@ -119,7 +119,7 @@ export default function FajrScreen() {
           <Pressable accessibilityRole="button" onPress={() => router.push('/location')}>
             <T variant="small" color={location ? colors.muted : colors.dawn}>
               {location
-                ? `${t('fajrPage.fromCityNote', { city: describeLocation(location) })}  ${t('adhan.change')}`
+                ? `${t('fajrPage.fromCityNote', { city: describeLocation(location, settings.language) })}  ${t('adhan.change')}`
                 : t('fajrPage.chooseCity')}
             </T>
           </Pressable>

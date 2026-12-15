@@ -22,7 +22,7 @@ import { addDays, dayKeyOf } from '@/utils/time';
 const ROWS: TimeKey[] = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
 
 export default function AdhanScreen() {
-  const { t, dir } = useFajr();
+  const { t, dir, settings } = useFajr();
   const p = usePrayer();
   const [now, setNow] = useState(() => clock.now());
   const [blocked, setBlocked] = useState(false);
@@ -66,7 +66,7 @@ export default function AdhanScreen() {
         {location ? (
           <Pressable accessibilityRole="button" onPress={() => router.push('/location')}>
             <T variant="small">
-              {describeLocation(location)}, {location.kind === 'sweden' ? t('adhan.sourceSweden') : t('adhan.sourceWorld')}
+              {describeLocation(location, settings.language)}, {location.kind === 'sweden' ? t('adhan.sourceSweden') : t('adhan.sourceWorld')}
               {'  '}
               <T variant="small" color={colors.dawn}>
                 {t('adhan.change')}
