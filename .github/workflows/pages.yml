@@ -1,4 +1,4 @@
-name: Bygg och publicera webbplatsen
+name: Bygg webbplatsen och uppdatera bönetider
 
 # Körs vid varje push till appens gren, den 1:a och 15:e varje månad (nya bönetider
 # från Islamiska förbundet) och manuellt via fliken Actions.
@@ -47,17 +47,23 @@ jobs:
           git diff --cached --quiet || (git commit -m "Uppdatera bönetider från Islamiska förbundet" && git push)
 
       - name: Bygg webbplatsen
+        env:
+          EXPO_BASE_URL: /Fajr
         run: |
           npx expo export --platform web
           cp dist/index.html dist/404.html
           touch dist/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3
+        if: ${{ !github.event.repository.private }}
         with:
           path: dist
 
+  # GitHub Pages fungerar bara för publika repon på gratiskontot. När repot är privat
+  # hoppas publiceringen över; då publicerar Netlify sidan i stället.
   deploy:
     needs: build
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

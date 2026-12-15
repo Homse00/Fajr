@@ -1,0 +1,19 @@
+# Netlify bygger webbplatsen härifrån. Inga fler inställningar behövs i Netlify.
+[build]
+  command = "npx expo export --platform web"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Alla sidor (/adhan, /fajr, /location …) öppnas av samma index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Bönetiderna får hämtas av telefonappen.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"

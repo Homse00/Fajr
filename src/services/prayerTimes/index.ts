@@ -5,8 +5,11 @@ import type { PrayerDay, PrayerLocation } from '@/types';
 import { addDays, dayKeyOf } from '@/utils/time';
 import { parseAladhanCalendar, parseSwedenMonth } from './parse';
 
-/** Var webbplatsen ligger. Appen hämtar Islamiska förbundets tider därifrån. */
-export const SITE_URL = 'https://homse00.github.io/Fajr';
+/**
+ * Var webbplatsen ligger. Telefonappen hämtar Islamiska förbundets tider därifrån.
+ * Sätt EXPO_PUBLIC_SITE_URL (t.ex. din Netlify-adress) i .env för att byta.
+ */
+export const SITE_URL = process.env.EXPO_PUBLIC_SITE_URL ?? 'https://homse00.github.io/Fajr';
 
 function dataBase(): string {
   // På webben ligger datan på samma adress som sidan (ingen CORS).

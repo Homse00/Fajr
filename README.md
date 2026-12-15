@@ -5,7 +5,7 @@ FAJR finns nu som **webbplats** med två sidor som du väljer mellan högst upp:
 - **Bönetider**: alla fem bönerna för din stad, påminnelse före och efter varje bön, adhan vid bönetiden (sju inspelningar att välja mellan) och en vanespårare för de fem bönerna.
 - **Fajr**: det ursprungliga Fajr-larmet. Du skriver in Fajr-start och Fajr-slut själv eller hämtar dem från din stad, och du följer din Fajr-vana som stjärnor i en månadskalender.
 
-Webbplatsen: **https://homse00.github.io/Fajr/** (se [Webbplatsen](#webbplatsen) för hur den publiceras).
+Webbplatsen publiceras på Netlify eller GitHub Pages (se [Publicera på Netlify](#publicera-på-netlify-rekommenderat-fungerar-med-privat-repo)).
 
 Samma kod blir senare en iPhone-app. Fajr-sidan fungerar redan i **Expo Go** på telefonen.
 
@@ -64,15 +64,26 @@ De sju inspelningarna spelas direkt från Aladhans server (`cdn.aladhan.com/audi
 - Webbläsare spelar inte ljud förrän du har tryckt någonstans. Tryck därför på **Tillåt notiser och ljud** varje gång du öppnar sidan.
 - På iPhone visar Safari bara webbnotiser om sidan är tillagd på hemskärmen (Dela → Lägg till på hemskärmen).
 
-### Publicera och uppdatera
+### Publicera på Netlify (rekommenderat, fungerar med privat repo)
 
-Webbplatsen byggs av `.github/workflows/pages.yml` och läggs på GitHub Pages:
+Projektet har en färdig `netlify.toml`, så Netlify vet själv hur sidan byggs.
 
-1. Öppna repot på GitHub → **Settings** → **Pages**.
-2. Under **Build and deployment** väljer du **Source: GitHub Actions**.
-3. Gå till **Actions** → **Bygg och publicera webbplatsen** → **Run workflow**.
+1. Logga in på [app.netlify.com](https://app.netlify.com) → **Add new project** → **Import an existing project** → **GitHub**.
+2. Ge Netlify tillgång till repot **Fajr** (det går även när repot är privat) och välj det.
+3. Välj grenen `claude/project-thread-w4r9no`. Rör inte build-fälten; de läses från `netlify.toml`.
+4. Tryck **Deploy**. Efter ett par minuter får du en adress som `https://namn.netlify.app` (byt namn under **Site configuration → Change site name**).
 
-Efter några minuter finns sidan på `https://homse00.github.io/Fajr/`. Varje ny push bygger om den, och två gånger i månaden hämtas nya svenska tider automatiskt.
+Varje push bygger om sidan. GitHub-jobbet `.github/workflows/pages.yml` hämtar nya svenska tider den 1:a och 15:e varje månad och sparar dem i repot, och då bygger Netlify om sidan av sig själv.
+
+Telefonappen hämtar de svenska tiderna från webbplatsen. När du har en Netlify-adress lägger du den i en fil `.env` i projektmappen:
+
+```
+EXPO_PUBLIC_SITE_URL=https://namn.netlify.app
+```
+
+### GitHub Pages (bara för publikt repo)
+
+Så länge repot är publikt publiceras sidan också på `https://homse00.github.io/Fajr/` (Settings → Pages → Source: GitHub Actions). När repot blir privat hoppar jobbet över publiceringen men fortsätter hämta tider.
 
 Köra lokalt:
 
