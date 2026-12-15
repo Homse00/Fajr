@@ -1,0 +1,89 @@
+{
+  "appName": "FAJR",
+  "subtitle": "Wake up for your prayer.",
+  "home": {
+    "start": "Fajr start",
+    "end": "Fajr end",
+    "repeatEvery": "Repeat every",
+    "minutes": { "one": "{count} minute", "other": "{count} minutes" },
+    "decrease": "Shorter interval",
+    "increase": "Longer interval",
+    "sound": "Alarm sound",
+    "schedule": "Activate for",
+    "modeToday": "Next Fajr",
+    "modeWeek": "7 mornings",
+    "preview": { "one": "{count} alarm scheduled", "other": "{count} alarms scheduled" },
+    "previewWeek": "{count} alarms each morning, 7 mornings",
+    "limitNote": "iPhone holds at most 64 scheduled notifications per app. FAJR schedules the first {budget} now and adds the rest each time you open the app.",
+    "startButton": "Start Fajr alarms",
+    "settings": "Settings",
+    "firstOn": "First alarm {day} at {time}",
+    "today": "today",
+    "tomorrow": "tomorrow"
+  },
+  "errors": {
+    "END_BEFORE_START": "Fajr end must be after Fajr start.",
+    "WINDOW_TOO_LONG": "The window can be at most 6 hours.",
+    "INVALID_START": "Choose a valid start time.",
+    "INVALID_END": "Choose a valid end time.",
+    "INVALID_INTERVAL": "Choose an interval between 1 and 30 minutes.",
+    "permissionDenied": "Notifications are turned off for this app. Open iPhone Settings, find Expo Go (or FAJR) under Notifications and allow them.",
+    "openSettings": "Open Settings"
+  },
+  "active": {
+    "title": "Fajr alarms active",
+    "every": { "one": "Every minute", "other": "Every {count} minutes" },
+    "next": "Next alarm",
+    "remaining": { "one": "{count} alarm left this morning", "other": "{count} alarms left this morning" },
+    "waiting": "{scheduled} scheduled now, {waiting} added when you open FAJR",
+    "weekDays": "Morning {current} of {total}",
+    "cancelToday": "Cancel today's alarms",
+    "cancelWeek": "Cancel all 7 mornings",
+    "keepOpenTitle": "Strongest option: keep FAJR open",
+    "keepOpenBody": "Leave the app open on the charger. When an alarm is due, FAJR rings with a looping sound, even in silent mode. If the phone locks, iPhone shows a normal notification instead.",
+    "keepScreenOn": "Keep screen on",
+    "notAlarmNote": "These are notifications, not system alarms. They follow silent mode and Focus, and each sound plays once.",
+    "testButton": "Test the alarm screen"
+  },
+  "ringing": {
+    "title": "It's time for Fajr",
+    "snooze": "Snooze",
+    "snoozeHint": "Next alarm at {time}",
+    "lastAlarm": "This is the last alarm",
+    "awake": "I'm awake"
+  },
+  "done": {
+    "title": "You're awake.",
+    "dua": "May Allah accept your Fajr.",
+    "button": "Done"
+  },
+  "sounds": {
+    "title": "Alarm sound",
+    "preview": "Play",
+    "stop": "Stop",
+    "selected": "Selected",
+    "note": "Inside Expo Go, notifications use the iPhone default sound. Your chosen sound plays when FAJR is open and on the alarm screen. In a future standalone build it will also be the notification sound (iPhone allows at most 30 seconds).",
+    "deep-wake": "Deep Wake",
+    "gentle-rise": "Gentle Rise",
+    "strong-alarm": "Strong Alarm",
+    "classic": "Classic",
+    "fajr-bell": "Fajr Bell"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "english": "English",
+    "arabic": "العربية",
+    "about": "How FAJR wakes you",
+    "aboutBody": "FAJR schedules local notifications from your start time to your end time. Nothing is calculated and nothing leaves your phone. Alarms only start when you press Start Fajr alarms.",
+    "limitsTitle": "Limits in this version",
+    "limitsBody": "Notifications follow silent mode and Focus, play their sound once, and are not equal to the Clock app's alarms. A true system alarm needs Apple's AlarmKit and a standalone build of the app.",
+    "back": "Back"
+  },
+  "notification": {
+    "title": "Time for Fajr",
+    "body": "Fajr alarm {time}. Tap to open, or hold for Snooze and I'm awake.",
+    "actionSnooze": "Snooze",
+    "actionAwake": "I'm awake"
+  }
+}

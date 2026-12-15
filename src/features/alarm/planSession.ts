@@ -1,0 +1,107 @@
+import { SCHEDULE_BUDGET, WEEK_LENGTH_DAYS } from '@/constants/limits';
+import type { AlarmSession, SessionDay, SessionMode, SoundId, TimeString } from '@/types';
+import { addDays, dayKeyOf, startOfDay } from '@/utils/time';
+import { generateAlarmTimes, upcomingAlarms } from './generateAlarmTimes';
+
+export interface PlanInput {
+  start: TimeString;
+  end: TimeString;
+  intervalMinutes: number;
+  soundId: SoundId;
+  mode: SessionMode;
+  now: Date;
+  id: string;
+}
+
+/**
+ * Vilken morgon gäller "nästa Fajr"? I dag om minst ett larm återstår i dag,
+ * annars i morgon. Trycker man START klockan 22:00 gäller det alltså nästa morgon.
+ */
+export function resolveFirstDate(start: TimeString, end: TimeString, intervalMinutes: number, now: Date): Date {
+  const today = startOfDay(now);
+  const todays = upcomingAlarms(generateAlarmTimes(start, end, intervalMinutes, today), now);
+  return todays.length > 0 ? today : addDays(today, 1);
+}
+
+/** Bygger en ny session. Passerade larm i dag tas bort; första larmet blir nästa kommande. */
+export function planSession(input: PlanInput): AlarmSession {
+  const { start, end, intervalMinutes, now } = input;
+  const first = resolveFirstDate(start, end, intervalMinutes, now);
+  const dayCount = input.mode === 'week' ? WEEK_LENGTH_DAYS : 1;
+
+  const days: SessionDay[] = [];
+  for (let i = 0; i < dayCount; i += 1) {
+    const date = addDays(first, i);
+    const alarms = upcomingAlarms(generateAlarmTimes(start, end, intervalMinutes, date), now).map((d) =>
+      d.getTime(),
+    );
+    if (alarms.length === 0) continue;
+    days.push({ dayKey: dayKeyOf(date), status: 'upcoming', alarms });
+  }
+
+  return {
+    id: input.id,
+    mode: input.mode,
+    createdAt: now.getTime(),
+    start,
+    end,
+    intervalMinutes,
+    soundId: input.soundId,
+    days,
+    scheduled: {},
+  };
+}
+
+/** Alla larm i sessionen som fortfarande ska ringa (dagen är inte avslutad och tiden har inte passerat). */
+export function pendingAlarms(session: AlarmSession, now: Date): number[] {
+  return session.days
+    .filter((d) => d.status === 'upcoming')
+    .flatMap((d) => d.alarms)
+    .filter((t) => t > now.getTime())
+    .sort((a, b) => a - b);
+}
+
+/**
+ * Vilka larm som ska vara schemalagda just nu: de tidigaste väntande larmen, högst `budget` stycken.
+ * Resten väntar och schemaläggs när appen öppnas igen (iOS-gränsen på 64 notiser).
+ */
+export function desiredSchedule(session: AlarmSession, now: Date, budget = SCHEDULE_BUDGET): number[] {
+  return pendingAlarms(session, now).slice(0, budget);
+}
+
+/** Den dag som är "aktuell": första dagen som inte är avslutad och har larm kvar. */
+export function currentDay(session: AlarmSession, now: Date): SessionDay | undefined {
+  return session.days.find((d) => d.status === 'upcoming' && d.alarms.some((t) => t > now.getTime()));
+}
+
+/** Markerar dagar vars sista larm har passerat som "ended". Returnerar en ny session. */
+export function expireDays(session: AlarmSession, now: Date): AlarmSession {
+  return {
+    ...session,
+    days: session.days.map((d) =>
+      d.status === 'upcoming' && d.alarms.every((t) => t <= now.getTime()) ? { ...d, status: 'ended' } : d,
+    ),
+  };
+}
+
+/** Sessionen är slut när ingen dag har larm kvar. */
+export function isSessionOver(session: AlarmSession, now: Date): boolean {
+  return pendingAlarms(session, now).length === 0;
+}
+
+/**
+ * Den dag som just nu ringer eller ringde senast (inom ett intervall), eller nästa dag.
+ * Används av "Jag är vaken" och "Avbryt dagens larm".
+ */
+export function activeDay(session: AlarmSession, now: Date): SessionDay | undefined {
+  const t = now.getTime();
+  const graceMs = session.intervalMinutes * 60_000;
+  const ringing = session.days.find(
+    (d) =>
+      d.status === 'upcoming' &&
+      d.alarms.length > 0 &&
+      d.alarms[0]! - graceMs <= t &&
+      t <= d.alarms[d.alarms.length - 1]! + graceMs,
+  );
+  return ringing ?? currentDay(session, now);
+}
