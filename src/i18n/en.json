@@ -51,11 +51,8 @@
     "weekDays": "Morning {current} of {total}",
     "cancelToday": "Cancel today's alarms",
     "cancelWeek": "Cancel all 7 mornings",
-    "keepOpenTitle": "Strongest option: keep FAJR open",
-    "keepOpenBody": "Leave the app open on the charger. When an alarm is due, FAJR rings with a looping sound, even in silent mode. If the phone locks, iPhone shows a normal notification instead.",
     "keepScreenOn": "Keep screen on",
-    "notAlarmNote": "These are notifications, not system alarms. They follow silent mode and Focus, and each sound plays once.",
-    "testButton": "Test the alarm screen"
+    "notAlarmNote": "These are notifications, not system alarms. They follow silent mode and Focus, and each sound plays once."
   },
   "ringing": {
     "title": "It's time for Fajr",
@@ -81,7 +78,21 @@
     "gentle-rise": "Gentle Rise",
     "strong-alarm": "Strong Alarm",
     "classic": "Classic",
-    "fajr-bell": "Fajr Bell"
+    "fajr-bell": "Fajr Bell",
+    "soft-chimes": "Soft Chimes",
+    "sunrise-swell": "Sunrise Swell",
+    "digital": "Digital",
+    "morning-harp": "Morning Harp",
+    "marimba": "Marimba",
+    "builtIn": "FAJR sounds",
+    "yours": "Your sounds",
+    "add": "Add your own sound",
+    "addHint": "Pick an audio file (MP3, M4A, WAV or OGG, up to 15 MB). FAJR keeps its own copy.",
+    "remove": "Remove",
+    "errorTooLarge": "That file is larger than 15 MB. Pick a shorter sound.",
+    "errorNotAudio": "That file is not a sound. Pick an MP3, M4A, WAV or OGG file.",
+    "errorFailed": "The sound could not be saved. Try again.",
+    "desktopNote": "In the FAJR desktop app the chosen sound plays at full length and repeats until you stop the alarm, even when the window is closed."
   },
   "settings": {
     "title": "Settings",
@@ -171,7 +182,8 @@
     "notifyAt": "It is time for {prayer}",
     "notifyAfter": "{prayer} was {m} minutes ago. Have you prayed?",
     "playing": "Adhan is playing",
-    "stop": "Stop adhan"
+    "stop": "Stop adhan",
+    "enabledDesktop": "Reminders are on. FAJR keeps running next to the clock when you close the window."
   },
   "reminders": {
     "title": "Reminders and adhan",
@@ -226,7 +238,8 @@
     "best": "Best: {count}",
     "markToday": "I prayed Fajr today",
     "markedToday": "Fajr today is marked",
-    "webNote": "On the website the alarm only rings while this page is open. Keep the tab open, and the screen on, overnight."
+    "webNote": "On the website the alarm only rings while this page is open. Keep the tab open, and the screen on, overnight.",
+    "desktopNote": "The desktop app rings in the background, even when the window is closed. The computer must be on or asleep, not shut down."
   },
   "sources": {
     "title": "Where the prayer times come from",

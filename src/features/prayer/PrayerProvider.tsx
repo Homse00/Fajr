@@ -5,6 +5,7 @@ import { adhanById } from '@/constants/adhans';
 import { planReminders, type ReminderEvent } from '@/features/adhan/reminders';
 import { togglePrayer } from '@/features/habits/habits';
 import { useFajr } from '@/features/session/FajrProvider';
+import { isDesktop, onDesktopStopSound } from '@/services/desktop/desktop';
 import { scheduleReminders } from '@/services/notify/reminderScheduler';
 import { getDays } from '@/services/prayerTimes';
 import { playUrl, stopSound } from '@/services/sound/soundPlayer';
@@ -23,7 +24,7 @@ interface PrayerContextValue {
   loading: boolean;
   error: string | null;
   habits: HabitLog;
-  /** Påminnelser är igång (webben: efter att användaren har tryckt på knappen). */
+  /** Påminnelser är igång (webben: efter att användaren har tryckt på knappen; datorappen: alltid). */
   remindersOn: boolean;
   /** Adhan som spelas just nu, om någon. */
   playing: ReminderEvent | null;
@@ -52,7 +53,8 @@ export function PrayerProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [habits, setHabits] = useState<HabitLog>({});
-  const [remindersOn, setRemindersOn] = useState(false);
+  // Datorappen får spela ljud och visa notiser utan knapptryck, så där är påminnelserna på direkt.
+  const [remindersOn, setRemindersOn] = useState(isDesktop);
   const [playing, setPlaying] = useState<ReminderEvent | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
   const dayStamp = useRef('');
@@ -104,6 +106,16 @@ export function PrayerProvider({ children }: { children: React.ReactNode }) {
       sub.remove();
     };
   }, []);
+
+  // "Stop sound" i menyn vid klockan (datorappen).
+  useEffect(
+    () =>
+      onDesktopStopSound(() => {
+        stopSound();
+        setPlaying(null);
+      }),
+    [],
+  );
 
   // Schemalägg påminnelser för kommande böner.
   const events = useMemo(() => planReminders(days, settings.reminders, clock.now()), [days, settings.reminders]);

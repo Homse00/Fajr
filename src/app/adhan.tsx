@@ -19,6 +19,7 @@ import { describeLocation } from '@/services/prayerTimes';
 import type { PrayerName, PrayerReminder, TimeKey } from '@/types';
 import { clock } from '@/utils/clock';
 import { addDays, dayKeyOf } from '@/utils/time';
+import { isDesktop } from '@/services/desktop/desktop';
 
 const ROWS: TimeKey[] = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
 
@@ -138,7 +139,11 @@ export default function AdhanScreen() {
       )}
       {p.remindersOn && (
         <T variant="small" color={blocked || webPermission() === 'denied' ? colors.danger : colors.dawn}>
-          {blocked || webPermission() === 'denied' ? t('adhan.blocked') : t('adhan.enabled')}
+          {blocked || webPermission() === 'denied'
+            ? t('adhan.blocked')
+            : isDesktop()
+              ? t('adhan.enabledDesktop')
+              : t('adhan.enabled')}
         </T>
       )}
 

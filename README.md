@@ -9,13 +9,58 @@ Webbplatsen publiceras på Netlify eller GitHub Pages (se [Publicera på Netlify
 
 Samma kod blir senare en iPhone-app. Fajr-sidan fungerar redan i **Expo Go** på telefonen.
 
-> **Ärligt om läget just nu:** en webbplats kan bara visa notiser och spela adhan **medan fliken är öppen**. I Expo Go är larmen lokala notiser, inte riktiga larm i Klocka-appen. Läs [Kända begränsningar](#8-kända-begränsningar) innan du litar på något av dem en viktig morgon.
+> **Ärligt om läget just nu:** en webbplats kan bara visa notiser och spela adhan **medan fliken är öppen**. I Expo Go är larmen lokala notiser, inte riktiga larm i Klocka-appen. Läs [Kända begränsningar](#8-kända-begränsningar) innan du litar på något av dem en viktig morgon. **Windows-appen** har inte den begränsningen: den larmar i bakgrunden (se [Windows-appen](#windows-appen)).
+
+## Windows-appen
+
+FAJR finns också som **datorapp för Windows**. Den visar samma sidor som webbplatsen, men larmar på riktigt i bakgrunden.
+
+**Installera**
+
+1. Öppna repot på GitHub → **Releases** → **FAJR för Windows (senaste)** och ladda ner `FAJR-Setup-1.0.0.exe`.
+2. Dubbelklicka på filen. Appen är inte signerad, så Windows kan visa *Windows skyddade datorn*: välj **Mer information → Kör ändå**.
+3. FAJR installeras och startar. En genväg läggs på skrivbordet och i Start-menyn.
+
+**Så fungerar den**
+
+- När du stänger fönstret avslutas inte FAJR. Den ligger kvar vid klockan i systemfältet (pilen ^ längst ner till höger).
+- FAJR startar med Windows i bakgrunden. Det går att stänga av i menyn vid klockan (högerklicka på ikonen → *Start with Windows*).
+- Vid bönetiden spelas adhan och en Windows-notis visas, även när fönstret är stängt. Påminnelserna är på direkt; ingen knapp behöver tryckas.
+- När ett Fajr-larm ringer tas fönstret fram med larmskärmen, och ljudet loopar tills du trycker *Snooze* eller *I'm awake*.
+- Menyn vid klockan har också *Stop sound* (stoppar adhan) och *Keep the computer awake for alarms* (hindrar datorn från att somna).
+- Inställningar, stad, vanor och egna ljud sparas på datorn och finns kvar efter omstart.
+
+**Begränsningar**
+
+- Datorn måste vara på. I viloläge kan inget ljud spelas; när datorn vaknar räknas larmen om direkt. Slå på *Keep the computer awake for alarms* om du vill vara säker på Fajr.
+- Adhan-inspelningarna hämtas från aladhan.com och behöver internet. Fajr-larmens egna ljud och dina egna ljud fungerar utan nät.
+- Väljer du *Quit FAJR* i menyn ringer inget förrän du öppnar FAJR igen.
+
+**Bygga själv**
+
+GitHub-jobbet `.github/workflows/desktop.yml` bygger `.exe`-filen på en Windows-dator hos GitHub vid varje push och lägger den under Releases. Lokalt (på Windows):
+
+```bash
+npm ci
+npm run desktop:start   # provkör appen
+npm run desktop:build   # bygger desktop/release/FAJR-Setup-1.0.0.exe
+```
+
+Koden för datorappen ligger i `desktop/` (`main.js` = fönster, systemfält, autostart; `preload.js` = bryggan till sidan). Sidan märker att den körs i datorappen via `src/services/desktop/desktop.ts`.
+
+## Larmljud och egna ljud
+
+Fajr-larmet har tio egna ljud (Deep Wake, Gentle Rise, Strong Alarm, Classic, Fajr Bell, Soft Chimes, Sunrise Swell, Digital, Morning Harp, Marimba). De skapas av `scripts/make_sounds.py` och är fria att använda.
+
+Under **Alarm sound → Add your own sound** väljer du en egen ljudfil (MP3, M4A, WAV eller OGG, högst 15 MB). FAJR sparar en egen kopia, så ljudet finns kvar även om originalfilen flyttas. Samma kod (`src/services/sound/customSounds.ts`) används på webben, i Windows-appen och i den framtida telefonappen; bara själva lagringen skiljer sig (`customSoundFiles.web.ts` sparar i webbläsarens/appens databas, `customSoundFiles.ts` sparar i telefonappens mapp med `expo-file-system`). I telefonappen spelas det egna ljudet på larmskärmen; notisen använder telefonens standardljud, eftersom iPhone bara kan använda ljud som följer med appen i notiser.
 
 ---
 
 ## Innehåll
 
 - [Webbplatsen](#webbplatsen)
+- [Windows-appen](#windows-appen)
+- [Larmljud och egna ljud](#larmljud-och-egna-ljud)
 1. [Vad appen gör](#1-vad-appen-gör)
 2. [Tekniker](#2-tekniker)
 3. [Installera beroenden](#3-installera-beroenden)

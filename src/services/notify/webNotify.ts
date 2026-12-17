@@ -2,6 +2,8 @@
  * Webbläsarnotiser. Fungerar bara medan sidan är öppen (ingen server och ingen push),
  * och bara efter att användaren har tillåtit notiser.
  */
+import { showDesktopWindow } from '@/services/desktop/desktop';
+
 export type WebPermission = 'granted' | 'denied' | 'default' | 'unsupported';
 
 const hasNotification = () => typeof window !== 'undefined' && 'Notification' in window;
@@ -23,6 +25,7 @@ export function showWebNotification(title: string, body: string, tag?: string): 
     const n = new Notification(title, { body, tag, requireInteraction: true });
     n.onclick = () => {
       window.focus();
+      showDesktopWindow();
       n.close();
     };
   } catch {

@@ -14,7 +14,10 @@
     "typecheck": "tsc --noEmit",
     "doctor": "npx expo-doctor",
     "check": "npm run typecheck && npm run lint && npm test",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "desktop:web": "expo export --platform web --output-dir desktop/web",
+    "desktop:start": "npm run desktop:web && npm --prefix desktop install && npm --prefix desktop start",
+    "desktop:build": "npm run desktop:web && npm --prefix desktop ci && npm --prefix desktop run dist"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
@@ -24,6 +27,8 @@
     "expo-audio": "~1.1.1",
     "expo-constants": "~18.0.14",
     "expo-device": "~8.0.10",
+    "expo-document-picker": "~14.0.8",
+    "expo-file-system": "~19.0.24",
     "expo-haptics": "~15.0.8",
     "expo-keep-awake": "~15.0.8",
     "expo-linear-gradient": "~15.0.8",
