@@ -65,3 +65,48 @@ for k in range(int(L / 4.0)):
     place(b, tone(392, 4.0, bell, a=0.003, r=1.4), k * 4.0)
     place(b, 0.5 * tone(392 * 1.5, 3.0, bell, a=0.003, r=1.0), k * 4.0 + 1.6)
 save('fajr_bell.wav', b)
+
+# --- Fler ljud (lades till med datorappen) ---
+
+# Soft Chimes: vindspel i pentatonisk skala som klingar ut länge.
+b = blank(); chime = ((1, 1.0), (2.76, 0.35), (5.4, 0.12))
+scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5]
+order = [0, 2, 4, 1, 3, 5, 2, 4, 0, 3, 5, 1, 4, 2, 5, 3]
+for k in range(32):
+    amp = 0.35 + 0.65 * k / 31
+    place(b, amp * tone(scale[order[k % 16]], 2.5, chime, a=0.002, r=0.9), k * 0.5)
+save('soft_chimes.wav', b)
+
+# Sunrise Swell: en mjuk ton som glider uppåt och blir starkare, fyra gånger.
+b = blank()
+for k in range(4):
+    n = int(3.6 * SR); t = np.arange(n) / SR
+    f = 220 * 2 ** (t / 3.6)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    s = (np.sin(ph) + 0.4 * np.sin(2 * ph) + 0.15 * np.sin(3 * ph)) * (t / 3.6) ** 1.5
+    s *= np.minimum(1, (3.6 - t) / 0.15)
+    place(b, (0.5 + 0.5 * k / 3) * s, k * 4.0)
+save('sunrise_swell.wav', b)
+
+# Digital: snabba trippelpip som en digital klocka.
+b = blank()
+for g in range(int(L / 1.0)):
+    for p in range(3):
+        place(b, tone(1568, 0.08, ((1, 1), (3, 0.2)), a=0.002, r=1.0) * 0.8, g * 1.0 + p * 0.12)
+save('digital.wav', b)
+
+# Morning Harp: plockade strängar i ett lugnt brutet ackord.
+b = blank(); harp = ((1, 1.0), (2, 0.45), (3, 0.2), (4, 0.1))
+chord = [261.63, 329.63, 392.0, 523.25, 659.25, 783.99, 659.25, 523.25]
+for k in range(32):
+    amp = 0.3 + 0.7 * k / 31
+    place(b, amp * tone(chord[k % 8], 1.8, harp, a=0.004, r=0.6), k * 0.5)
+save('morning_harp.wav', b)
+
+# Marimba: varma trätoner i en stigande slinga.
+b = blank(); wood = ((1, 1.0), (4, 0.25), (10, 0.06))
+melody = [392.0, 440.0, 523.25, 440.0, 587.33, 523.25, 659.25, 587.33]
+for k in range(48):
+    amp = 0.35 + 0.65 * k / 47
+    place(b, amp * tone(melody[k % 8], 0.6, wood, a=0.003, r=0.18), k * (L / 48))
+save('marimba.wav', b)

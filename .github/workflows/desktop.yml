@@ -1,0 +1,61 @@
+name: Bygg Windows-appen
+
+# Bygger installationsprogrammet FAJR-Setup.exe på en Windows-dator hos GitHub.
+# Filen läggs under Releases → "FAJR för Windows (senaste)" och som artefakt på körningen.
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths:
+      - 'src/**'
+      - 'assets/**'
+      - 'public/**'
+      - 'desktop/**'
+      - 'app.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/desktop.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            desktop/package-lock.json
+
+      - run: npm ci
+
+      - name: Bygg sidorna och installationsprogrammet
+        run: npm run desktop:build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FAJR-Setup
+          path: desktop/release/FAJR-Setup-*.exe
+          if-no-files-found: error
+
+      - name: Lägg installationsprogrammet under Releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=desktop-latest
+          gh release delete "$TAG" --yes --cleanup-tag || true
+          gh release create "$TAG" desktop/release/FAJR-Setup-*.exe \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "FAJR för Windows (senaste)" \
+            --notes "Byggd från grenen ${GITHUB_REF_NAME} (${GITHUB_SHA::7}). Ladda ner FAJR-Setup-….exe och dubbelklicka. Windows kan varna eftersom appen inte är signerad: välj Mer information → Kör ändå."

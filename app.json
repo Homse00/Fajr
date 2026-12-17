@@ -50,7 +50,12 @@
             "./assets/sounds/gentle_rise.wav",
             "./assets/sounds/strong_alarm.wav",
             "./assets/sounds/classic.wav",
-            "./assets/sounds/fajr_bell.wav"
+            "./assets/sounds/fajr_bell.wav",
+            "./assets/sounds/soft_chimes.wav",
+            "./assets/sounds/sunrise_swell.wav",
+            "./assets/sounds/digital.wav",
+            "./assets/sounds/morning_harp.wav",
+            "./assets/sounds/marimba.wav"
           ]
         }
       ]

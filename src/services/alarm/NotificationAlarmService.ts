@@ -2,7 +2,7 @@ import Constants, { ExecutionEnvironment } from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import { IOS_PENDING_NOTIFICATION_LIMIT } from '@/constants/limits';
-import { soundById } from '@/constants/sounds';
+import { isCustomSound, soundById } from '@/constants/sounds';
 import type { AlarmPermission, AlarmRequest, AlarmService } from './AlarmService';
 
 export const ALARM_CATEGORY = 'fajr-alarm';
@@ -90,8 +90,9 @@ export class NotificationAlarmService implements AlarmService {
         data,
         categoryIdentifier: ALARM_CATEGORY,
         // Expo Go kan inte bära egna ljudfiler i notiser, så där används iPhones standardljud.
-        // I en egen build används den valda filen (konfigurerad i app.json).
-        sound: isExpoGo ? 'default' : soundById(request.soundId).file,
+        // I en egen build används den valda filen (konfigurerad i app.json). Egna ljud kan inte
+        // bäddas in i appen i förväg; notisen får standardljudet och larmskärmen spelar det egna ljudet.
+        sound: isExpoGo || isCustomSound(request.soundId) ? 'default' : soundById(request.soundId).file,
         interruptionLevel: 'timeSensitive',
         priority: Notifications.AndroidNotificationPriority.MAX,
       },

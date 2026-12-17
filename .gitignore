@@ -39,3 +39,7 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Windows-appen (desktop/): byggs från webbplatsen och electron-builder
+desktop/web/
+desktop/release/

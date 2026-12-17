@@ -25,6 +25,7 @@ import { describeLocation } from '@/services/prayerTimes';
 import type { FajrSource, SessionMode } from '@/types';
 import { clock } from '@/utils/clock';
 import { dayKeyOf, parseTime, startOfDay, toMinutes } from '@/utils/time';
+import { isDesktop } from '@/services/desktop/desktop';
 
 type Editing = 'start' | 'end' | null;
 
@@ -186,7 +187,7 @@ export default function FajrScreen() {
         )}
         {Platform.OS === 'web' && (
           <T variant="small" color={colors.dawn}>
-            {t('fajrPage.webNote')}
+            {isDesktop() ? t('fajrPage.desktopNote') : t('fajrPage.webNote')}
           </T>
         )}
       </Card>

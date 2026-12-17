@@ -4,6 +4,7 @@ import { readJson, writeJson } from '@/storage/keyValue';
 import type { PrayerDay, PrayerLocation } from '@/types';
 import { addDays, dayKeyOf } from '@/utils/time';
 import { parseAladhanCalendar, parseSwedenMonth } from './parse';
+import { isDesktop } from '@/services/desktop/desktop';
 
 /**
  * Var webbplatsen ligger. Telefonappen hämtar Islamiska förbundets tider därifrån.
@@ -20,6 +21,22 @@ function dataBase(): string {
   return SITE_URL;
 }
 
+/**
+ * Hämtar en fil från FAJR:s data (public/data). I datorappen ligger datan i appen själv, men den
+ * blir äldre ju längre sedan appen installerades. Saknas en månad där hämtas den från webbplatsen.
+ */
+async function fetchData(path: string): Promise<Response> {
+  const local = fetch(`${dataBase()}${path}`);
+  if (!isDesktop()) return local;
+  try {
+    const res = await local;
+    if (res.ok) return res;
+  } catch {
+    // Prova webbplatsen nedan.
+  }
+  return fetch(`${SITE_URL}${path}`);
+}
+
 export interface SwedishCity {
   name: string;
   slug: string;
@@ -28,7 +45,7 @@ export interface SwedishCity {
 export async function fetchSwedishCities(): Promise<SwedishCity[]> {
   const cacheKey = 'fajr.se.cities.v1';
   try {
-    const res = await fetch(`${dataBase()}/data/se/cities.json`);
+    const res = await fetchData('/data/se/cities.json');
     if (!res.ok) throw new Error(String(res.status));
     const cities = ((await res.json()) as { cities: SwedishCity[] }).cities;
     await writeJson(cacheKey, cities);
@@ -53,7 +70,7 @@ function monthKey(location: PrayerLocation, year: number, month: number): string
 async function fetchMonth(location: PrayerLocation, year: number, month: number): Promise<PrayerDay[]> {
   const mm = String(month).padStart(2, '0');
   if (location.kind === 'sweden') {
-    const res = await fetch(`${dataBase()}/data/se/${location.citySlug}/${year}-${mm}.json`);
+    const res = await fetchData(`/data/se/${location.citySlug}/${year}-${mm}.json`);
     if (!res.ok) throw new Error(`Inga tider för ${location.cityName} ${year}-${mm} ännu`);
     return parseSwedenMonth(await res.json());
   }

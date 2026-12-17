@@ -16,6 +16,7 @@ import { loadSettings, saveSettings } from '@/storage/settingsStore';
 import type { AlarmSession, AlarmSettings } from '@/types';
 import { formatClock } from '@/utils/time';
 import { SessionManager, type AlarmTexts, type SyncResult } from './sessionManager';
+import { showDesktopWindow } from '@/services/desktop/desktop';
 
 const isWeb = Platform.OS === 'web';
 
@@ -173,6 +174,7 @@ export function FajrProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     ringingRef.current = at;
+    showDesktopWindow();
     router.push('/ringing');
   }, []);
 

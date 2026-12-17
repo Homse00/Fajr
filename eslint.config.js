@@ -5,7 +5,7 @@ const expoConfig = require("eslint-config-expo/flat");
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ["dist/*"],
+    ignores: ["dist/*", "desktop/*"],
   },
   {
     // Testerna laddar skärmar med require() efter att mockarna har registrerats.

@@ -2,7 +2,7 @@ import { clock } from '@/utils/clock';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { Redirect, router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Switch, View } from 'react-native';
+import { Platform, StyleSheet, Switch, View } from 'react-native';
 import { Button } from '@/components/Buttons';
 import { Card } from '@/components/Card';
 import { HorizonTimeline } from '@/components/HorizonTimeline';
@@ -16,7 +16,7 @@ import { formatClock } from '@/utils/time';
 const KEEP_AWAKE_TAG = 'fajr-active';
 
 export default function ActiveScreen() {
-  const { session, stats, settings, updateSettings, cancelToday, cancelAll, ring, t, dir } = useFajr();
+  const { session, stats, settings, updateSettings, cancelToday, cancelAll, t, dir } = useFajr();
   const [now, setNow] = useState(() => clock.now());
   const [busy, setBusy] = useState(false);
 
@@ -87,25 +87,22 @@ export default function ActiveScreen() {
         )}
       </Card>
 
-      <Card>
-        <T variant="body" style={styles.strong}>
-          {t('active.keepOpenTitle')}
-        </T>
-        <T variant="small">{t('active.keepOpenBody')}</T>
-        <View style={[styles.switchRow, { flexDirection: dir.row }]}>
-          <T variant="body">{t('active.keepScreenOn')}</T>
-          <Switch
-            value={settings.keepScreenOn}
-            onValueChange={(v) => updateSettings({ keepScreenOn: v })}
-            trackColor={{ true: colors.dawn, false: 'rgba(255,255,255,0.15)' }}
-            accessibilityLabel={t('active.keepScreenOn')}
-          />
-        </View>
-      </Card>
+      {Platform.OS !== 'web' && (
+        <Card>
+          <View style={[styles.switchRow, { flexDirection: dir.row }]}>
+            <T variant="body">{t('active.keepScreenOn')}</T>
+            <Switch
+              value={settings.keepScreenOn}
+              onValueChange={(v) => updateSettings({ keepScreenOn: v })}
+              trackColor={{ true: colors.dawn, false: 'rgba(255,255,255,0.15)' }}
+              accessibilityLabel={t('active.keepScreenOn')}
+            />
+          </View>
+        </Card>
+      )}
 
-      <T variant="small">{t('active.notAlarmNote')}</T>
+      {Platform.OS !== 'web' && <T variant="small">{t('active.notAlarmNote')}</T>}
 
-      <Button kind="secondary" title={t('active.testButton')} onPress={() => ring()} />
       <Button kind="danger" title={t('active.cancelToday')} onPress={onCancel} busy={busy} />
       {isWeek && (
         <Button
@@ -128,6 +125,5 @@ const styles = StyleSheet.create({
   range: { gap: space.m, alignItems: 'baseline' },
   nextCard: { gap: space.m, paddingVertical: space.xl },
   nextClock: { fontSize: 72, lineHeight: 80 },
-  strong: { fontWeight: '600' },
-  switchRow: { justifyContent: 'space-between', alignItems: 'center', marginTop: space.s },
+  switchRow: { justifyContent: 'space-between', alignItems: 'center' },
 });

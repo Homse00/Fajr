@@ -3,7 +3,34 @@ export type TimeString = string;
 
 export type Language = 'en' | 'ar';
 
-export type SoundId = 'deep-wake' | 'gentle-rise' | 'strong-alarm' | 'classic' | 'fajr-bell';
+/** Ljud som följer med appen (assets/sounds). */
+export type BuiltinSoundId =
+  | 'deep-wake'
+  | 'gentle-rise'
+  | 'strong-alarm'
+  | 'classic'
+  | 'fajr-bell'
+  | 'soft-chimes'
+  | 'sunrise-swell'
+  | 'digital'
+  | 'morning-harp'
+  | 'marimba';
+
+/** Ett eget ljud som användaren har lagt till. Id:t är alltid "custom:" + ett unikt id. */
+export type CustomSoundId = `custom:${string}`;
+
+/** Ett larmljud: inbyggt eller eget. */
+export type SoundId = BuiltinSoundId | CustomSoundId;
+
+/** Ett eget ljud som användaren har valt från datorn eller telefonen. */
+export interface CustomSound {
+  id: CustomSoundId;
+  /** Filnamnet utan ändelse, som det visas i listan. */
+  name: string;
+  mimeType?: string;
+  size?: number;
+  addedAt: number;
+}
 
 /** "today" = bara nästa Fajr. "week" = sju Fajr i följd, aktiverat manuellt en gång. */
 export type SessionMode = 'today' | 'week';
