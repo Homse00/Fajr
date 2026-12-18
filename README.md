@@ -134,7 +134,7 @@ Köra lokalt:
 
 ```bash
 npm run web                          # utvecklingsserver i webbläsaren
-node scripts/fetch-se-times.mjs 2    # hämta svenska tider (denna + nästa månad)
+node scripts/fetch-se-times.mjs 4    # hämta svenska tider (denna + tre månader framåt)
 npx expo export --platform web       # bygg till mappen dist/
 ```
 

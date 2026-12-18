@@ -36,7 +36,7 @@ jobs:
 
       - name: Hämta bönetider för Sverige (denna + nästa månad)
         if: github.event_name != 'push'
-        run: node scripts/fetch-se-times.mjs 2
+        run: node scripts/fetch-se-times.mjs 4
 
       - name: Spara nya tider i repot
         if: github.event_name != 'push'
