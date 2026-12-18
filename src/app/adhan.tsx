@@ -65,6 +65,14 @@ export default function AdhanScreen() {
         <T variant="title" accessibilityRole="header" style={styles.title}>
           {t('adhan.title')}
         </T>
+        <T variant="body" color={colors.dawn}>
+          {t('date.line', {
+            weekday: t(`weekdays.${now.getDay()}`),
+            day: now.getDate(),
+            month: t(`months.${now.getMonth() + 1}`),
+            year: now.getFullYear(),
+          })}
+        </T>
         {location ? (
           <Pressable accessibilityRole="button" onPress={() => router.push('/location')}>
             <T variant="small">

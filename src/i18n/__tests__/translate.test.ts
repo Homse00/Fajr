@@ -23,3 +23,17 @@ describe('translations', () => {
     expect(translate('ar', 'done.dua')).toBe('تقبّل الله فجرك.');
   });
 });
+
+describe('date line', () => {
+  it('shows both Arabic month names', () => {
+    const line = translate('ar', 'date.line', {
+      weekday: translate('ar', 'weekdays.5'),
+      day: 18,
+      month: translate('ar', 'months.12'),
+      year: 2026,
+    });
+    expect(line).toBe('الجمعة 18 ديسمبر / كانون الأول 2026');
+    expect(translate('ar', 'months.1')).toBe('يناير / كانون الثاني');
+    expect(translate('en', 'months.2')).toBe('February');
+  });
+});
